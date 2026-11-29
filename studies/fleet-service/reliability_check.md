@@ -36,7 +36,7 @@
 
 Each window retains builds feasible in every one of the first k calendar weeks. The frequency is the fraction of subsequent build-weeks with failed service among weeks with registered duties. Zero complete duty-days proves a week empty. In every other week the no-connector build is infeasible, establishing at least one registered duty.
 
-Both 95% bounds assume independent, identically distributed weeks. With zero failures, the fixed-build bound is 1 − 0.05^(1/k); simultaneous coverage for 35 builds uses 1 − (0.05/35)^(1/k). Consecutive weeks share an operator, duties vary with the calendar and the windows overlap. The independence and identical-distribution premise does not hold here. The comparison audits the claims; the pooled frequency measures observed build-week failures.
+Both 95% bounds assume independent, identically distributed weeks. With zero failures, the fixed-build bound is 1 − 0.05^(1/k); simultaneous coverage for 35 builds uses 1 − (0.05/35)^(1/k). Consecutive weeks share an operator, duties vary with the calendar and the windows overlap. The independence and identical-distribution premise does not hold here. The comparison audits the claims; the pooled frequency measures observed build-week failures. It does not estimate the future failure probability of any individual build.
 
 Across 21 sub-fleet × window combinations, observed frequency exceeded the fixed-build bound in 1 and was at or below it in 20. It exceeded the menu-wide bound in 0 and was at or below it in 21.
 

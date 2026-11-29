@@ -122,7 +122,7 @@ $$
 
 ## 适用范围
 
-全信息模型给定行程与停靠，省略途中补电、随电量变化的充电曲线、电池老化与排队等待。仅在 1–5 队列另做过非先知运营对照。事后补电扩展的需求量单列报告。
+本研究限于单一承运人。行程耗电取自上游仿真，站点映射和停车时长上界由记录推断。电池容量 300 kWh、充电效率 0.9、仓库放行 45 分钟、段界电量 150 kWh、行程储备 30 kWh 和两站既有接入 100/75 kW 均为情景假设；模型不含双向充电或站点储能。全信息模型给定行程与停靠，省略途中补电、随电量变化的充电曲线、电池老化与排队等待。仅在 1–5 队列另做过非先知运营对照。事后补电扩展的需求量单列报告。
 
 # Service and cost model for fleet charging facilities
 
@@ -248,4 +248,4 @@ $$
 
 ## Scope
 
-The full-information model takes trips and stops as given and omits en-route charging, state-dependent charging curves, battery ageing and queueing delays. Non-anticipative operations were compared separately only for trucks 1–5. The post-opening top-up requirements are reported separately.
+The study covers a single carrier. Trip energy comes from upstream simulation. Site assignments and upper bounds on dwell time are inferred from the records. Battery capacity of 300 kWh, charging efficiency of 0.9, a warehouse release delay of 45 minutes, segment endpoints of 150 kWh, a trip reserve of 30 kWh and existing site connections of 100/75 kW are scenario assumptions. The model omits bidirectional charging and stationary storage. The full-information model takes trips and stops as given and omits en-route charging, state-dependent charging curves, battery ageing and queueing delays. Non-anticipative operations were compared separately only for trucks 1–5. The post-opening top-up requirements are reported separately.

@@ -60,6 +60,7 @@ python -B -m pytest -q -p no:cacheprovider tests/test_published_holdout.py tests
 | 目录 | 存放内容 | 当前定位 |
 |---|---|---|
 | `studies/` | 核心实证研究报告与机器可读 JSON 证据：`fleet-service/`（两站功率选型、两次留出检验、外部检验、数据说明及五项专项敏感性）、`day-ahead/`（第二接口门槛、原生 DE-LU 电价、网费与设备价目输入）、`fresia-2025/`（独立米兰配送论文缩例复算）、`truck-energy/`（合成单程能耗转移敏感性） | **当前结论**（实证主结论以此目录和 `README.md` 为准） |
+| 服务模型与事后评估 | [完整模型](../studies/fleet-service/MODEL.md) · [可靠性](../studies/fleet-service/reliability_check.md) · [途中补电](../studies/fleet-service/recourse_requirement.md) | 在仓库根目录运行离线归档 UM-R039 的 `reliability.py`、`recourse_report.py` 可重建汇总及原图；当前补电图例由 UM-R041 的 `recourse_figure.py` 从公开 JSON 重绘。 |
 | `src/` | `src/um_charging/` 全部研究源码：固定任务 MILP、接口与扩容投资、物理换车、跨日结转、需量结算、选型下界、留出检验与外部检验（分阶段封存）运行及独立回放审计 | **当前代码** |
 | `tests/` | 全量自动化测试套件：单模型手算实例、回放一致性、下界检验、M10、M11 规则与两份留出报告、外部检验报告的数字一致性锁定测试 | **当前测试** |
 | `docs/model/` | 数学模型与合成输入规范：`FORMULATION.md` 为核心 MILP 与物理换车公式说明；`IMPLEMENTATION_MAP.md`、`MINIMAL_INSTANCE.md`、`INVESTMENT_INPUT.md`、`TIMEGRID_INPUT.md` 记录早期合成算例的模型接口与输入格式 | **模型参考**（`FORMULATION.md` 持续有效；其余四份为早期合成模型阶段规范） |

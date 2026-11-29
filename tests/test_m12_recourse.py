@@ -9,7 +9,7 @@ from um_charging import m12_recourse as recourse
 def test_zero_public_charge_matches_frozen_service(monkeypatch):
     archive = os.environ.get("UM_SPEC_SEALED_ARCHIVE")
     if not archive:
-        pytest.skip("Requires the released fleet archive")
+        pytest.skip("Requires the offline sealed archive")
     def unexpected(*args, **kwargs):
         pytest.fail("Zero-event replay invoked the optimizer")
     monkeypatch.setattr(recourse.evidence, "_configured_milp", unexpected)

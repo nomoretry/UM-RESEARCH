@@ -2,9 +2,9 @@
 
 各周先最小化补电事件数，再固定该整数最优值并最小化补入电量。公共补电按电池侧计，每趟出发最多 150 kWh，补后不超过 300 kWh。行程储备 30 kWh，段首尾 150 kWh。出发时的电池余量限制可补电量；实际在途补电可以利用行程中腾出的容量。已能完成整周登记任务的设施直接记零。
 
-本项为开封后的事后探索，只考察额定点。补电时间不改变任务表，以每次事件代价表示。未重算场站购电账单。下表年费沿用新建接入的选型期账单，补电需求取检验期；费用比较是两者相加的情景换算。
+本项为开封后的事后探索，只考察额定点。补电次数和电量为整周全信息下按先次数、后电量求得的最小值，实际运营受同样约束时，次数至少为该值；取相同最少次数时，电量也至少为所列值。年费按官方网费、新建接入核算。补电时间不改变任务表，以每次事件代价表示。未重算场站购电账单。下表年费沿用新建接入的选型期账单，补电需求取检验期；费用比较是两者相加的情景换算。
 
-| 队列 | 所选设施 | 两期可行最低设施 | 七周事件 | 七周补电 kWh | 年化事件 | 年化补电 kWh |
+| 队列 | 所选设施 | 两期可行最低设施（事后） | 七周事件 | 七周补电 kWh | 年化事件 | 年化补电 kWh |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1-5 | p1-40-w20 | p1-40-w40 | 1 | 46.237 | 7.43 | 343.48 |
 | 6-10 | p1-30-w20 | p1-50-w30 | 2 | 24.378 | 14.86 | 181.10 |
@@ -12,7 +12,7 @@
 
 ## 每次事件的打平代价
 
-每次事件的打平代价 f* =（两期可行最低设施相对所选设施的年费差 − p × 年化补电量）/ 年化事件数。七周事件数和电量均乘 52/7。年化事件数是描述性频率，可为小数。购电情景 p 直接作用于补入电池的能量；不另假设公共充电损耗。三个 p 值为情景参数。f* 的单位为 €/次。表中金额按显示位数四舍五入，完整精度见 JSON。区间保留原账单与补电量的上下界。
+每次事件的打平代价 f* =（两期可行最低设施（事后）相对所选设施的年费差 − p × 年化补电量）/ 年化事件数。七周事件数和电量均乘 52/7。年化事件数是描述性频率，可为小数。购电情景 p 直接作用于补入电池的能量；不另假设公共充电损耗。三个 p 值为情景参数。f* 的单位为 €/次。表中金额按显示位数四舍五入，完整精度见 JSON。区间保留原账单与补电量的上下界。
 
 | 队列 | 年费差 €/年 | f* @ €0.40/kWh | f* @ €0.60/kWh | f* @ €0.72/kWh |
 | --- | --- | --- | --- | --- |
@@ -22,7 +22,7 @@
 
 ![每次事件代价与年总费用](figures/recourse_requirement.png)
 
-图用 €0.60/kWh，线取费用区间中点，阴影为区间。灰线为两期可行最低设施以下的其余设施，均已完成选型期任务。
+图用 €0.60/kWh，线取费用区间中点，阴影为区间。灰线为两期可行最低设施（事后）以下的其余设施，均已完成选型期任务。
 
 ## 全部选型期可行设施
 
@@ -101,9 +101,9 @@
 
 For each week, first minimise public charging events, then fix the optimal count and minimise added battery energy. Each trip can receive at most 150 kWh at departure, subject to a 300 kWh battery limit, a 30 kWh trip reserve and 150 kWh at each segment boundary. Departure headroom limits public charging; charging later could use headroom created during the trip. A previously certified feasible week receives zero directly.
 
-This post-opening exploration uses rated operating points only. Public charging leaves the timetable fixed; its time cost enters through a charge per event. Site procurement bills were not recomputed. Costs combine the original new-connection sizing bill with subsequent test-period top-up requirements.
+This post-opening exploration uses rated operating points only. With full information for the week, the model first minimises event count and then energy. Under the same constraints, actual operations need at least that many events and, at the same minimum count, at least that much energy. Annual bills use official network tariffs and new connections. Public charging leaves the timetable fixed; its time cost enters through a charge per event. Site procurement bills were not recomputed. Costs combine the original new-connection sizing bill with subsequent test-period top-up requirements.
 
-| Trucks | Selected build | Cheapest serving both periods | Events in seven weeks | Battery kWh in seven weeks | Events/year | Battery kWh/year |
+| Trucks | Selected build | Cheapest serving both periods in hindsight | Events in seven weeks | Battery kWh in seven weeks | Events/year | Battery kWh/year |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1-5 | p1-40-w20 | p1-40-w40 | 1 | 46.237 | 7.43 | 343.48 |
 | 6-10 | p1-30-w20 | p1-50-w30 | 2 | 24.378 | 14.86 | 181.10 |
@@ -111,7 +111,7 @@ This post-opening exploration uses rated operating points only. Public charging 
 
 ## Break-even cost per event
 
-Break-even event cost f* equals the sizing premium of the cheapest build serving both periods over the selected one, less p times annual top-up energy, divided by annual events. Annualise events and energy by 52/7. Annual event counts are descriptive rates and may be fractional. Apply the scenario price p per battery-side kWh without an additional public-charging loss assumption. All three p values are scenario inputs. The unit of f* is EUR/event. Tables round to the displayed precision; the JSON retains full precision. Intervals propagate bill and energy bounds.
+Break-even event cost f* equals the sizing premium of the build identified in hindsight as the cheapest serving both periods over the selected one, less p times annual top-up energy, divided by annual events. Annualise events and energy by 52/7. Annual event counts are descriptive rates and may be fractional. Apply the scenario price p per battery-side kWh without an additional public-charging loss assumption. All three p values are scenario inputs. The unit of f* is EUR/event. Tables round to the displayed precision; the JSON retains full precision. Intervals propagate bill and energy bounds.
 
 | Trucks | Premium EUR/year | f* @ EUR 0.40/kWh | f* @ EUR 0.60/kWh | f* @ EUR 0.72/kWh |
 | --- | --- | --- | --- | --- |
@@ -121,7 +121,7 @@ Break-even event cost f* equals the sizing premium of the cheapest build serving
 
 ![Annual cost against the per-event charge](figures/recourse_requirement.png)
 
-The plot uses EUR 0.60/kWh. Lines show interval midpoints and shading shows cost intervals. Grey lines represent the remaining cheaper builds serving the sizing period.
+The plot uses EUR 0.60/kWh. Lines show interval midpoints and shading shows cost intervals. Grey lines show the other sizing-feasible builds cheaper than the two-period benchmark identified in hindsight.
 
 ## All builds feasible throughout sizing
 
