@@ -35,10 +35,22 @@ def _routed(path, carrier):
             fields = next(reader,None)
             if fields is None:
                 return
+            if carrier is None:
+                if fields[column] != "1":
+                    yield int(fields[column])
+                continue
             if fields[column] != str(carrier):
                 continue
             yield index, names, fields, chunks, offset, stream.tell()-offset
             index += 1
+
+
+def discover(path, registration, authorization):
+    authorize(None, registration, authorization)
+    with path.open("rb") as stream:
+        if hashlib.file_digest(stream,"sha256").hexdigest() != preparation().SHA256:
+            raise ValueError("Trip export differs from the frozen source")
+    return sorted(set(_routed(path,None)))
 
 
 def calendar_start(weekly):

@@ -95,6 +95,8 @@ def layer(directory, period, fixed, row, count, *, deadline=None, replay=False):
         if replay:
             raise ValueError("Expected top-up certificate is missing")
         if deadline is None or (deadline-datetime.now(timezone.utc)).total_seconds() < 301:
+            directory.mkdir(parents=True,exist_ok=True)
+            put(directory,"unstarted-"+label+".json",dict(row=row,count=count))
             raise ss.fc.StudyLimit("Full top-up request no longer fits")
         marker.parent.mkdir(parents=True, exist_ok=True)
         put(marker.parent, marker.name, dict(row=row, count=count, started=datetime.now(timezone.utc).isoformat()))

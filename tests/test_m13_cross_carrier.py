@@ -1,14 +1,13 @@
 import csv
-from datetime import date, datetime, timezone
-import json
+from datetime import date
 from unittest.mock import patch
 
 import pytest
 
 from um_charging import m10_evidence, m13_endpoints, m13_gate, m13_projection as projection
 from um_charging import m13_stages
-from um_charging.m13_cross_carrier import Run
 from um_charging.m13_rehearsal import Rehearsal
+from um_charging import m13_reporting
 
 
 HEADER = ("vehicle_id","track_id","freight_forwarder","start_time","stop_time","home_base",
@@ -92,9 +91,24 @@ def test_two_denominators_and_leave_one_out():
     assert result["by_carrier"][11]["reproduced"] is None
     assert result["by_carrier"][7]["gate_pass"]==2
     assert len(result["leave_one_out"])==5
+    assert m13_reporting.report(result).splitlines()[2]==decision["subtitle"]
     result=m13_gate.summarize(rows,dict(matches=[7],exposed=[7],subtitle=""))
     assert result["primary"]==dict(groups=2,failed=1,carriers=2,reproduced=1)
     assert not result["leave_one_out"]
+
+
+def test_shared_calendar_and_missing_hour(monkeypatch):
+    sources=m13_stages.price_sources()
+    assert m13_stages.covered("2021-09-27",sources)
+    def missing(*args):
+        raise ValueError("Missing one hourly delivery")
+    monkeypatch.setattr(m13_stages,"_prices",missing)
+    assert not m13_stages.covered("2021-09-27",sources)
+
+
+def test_multiple_matches_can_include_development_carrier():
+    counts={1:18,2:18,3:21,4:31,5:30,6:32}
+    assert m13_gate.exposure(counts,18)["exposed"]==[1,2]
 
 
 def test_incomplete_interval_and_absent_facility():

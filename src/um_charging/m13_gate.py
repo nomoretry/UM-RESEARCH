@@ -1,16 +1,55 @@
 """Authorization and counting conventions for the cross-carrier study."""
 from collections import Counter
+import json
+from pathlib import Path
 import re
 
-from .m11_external_seal import committed, digest, git
+from .m11_external_seal import check, committed, digest, git
 from .m11_external_inputs import STUDY
 
 
 FROZEN_SHA256 = ""
 
 
+def _opening_evidence(root, authorization, head):
+    """Bind the explicit release to reviewed documents and the rehearsal on F."""
+    body = authorization.read_text(encoding="utf-8")
+    def receipt(label):
+        lines = re.findall("^"+label+r" = ([^\n]+)$", body, re.M)
+        if len(lines)!=1:
+            raise PermissionError("Missing opening evidence: " + label)
+        relative = Path(lines[0])
+        path = (root/relative).resolve()
+        if relative.is_absolute() or not path.is_relative_to(root) or committed(path)!=root:
+            raise PermissionError("Opening evidence outside the offline archive")
+        return path, json.loads(path.read_bytes())
+
+    for label in ("冷读通过记录","区块证明核验记录"):
+        path, row = receipt(label)
+        if row["registration_sha256"]!=FROZEN_SHA256 or row["passed"] is not True:
+            raise PermissionError("Unverified review or timestamp")
+        attestation = (path.parent/row["artifact"]).resolve()
+        if not attestation.is_relative_to(root) or committed(attestation)!=root or digest(attestation.read_bytes())!=row["sha256"]:
+            raise PermissionError("Review or block-proof artifact differs")
+    path, row = receipt("最终彩排记录")
+    if row["execution_commit"]!=head or row["synthetic_isolation_passed"] is not True or row["fresh_replay_passed"] is not True:
+        raise PermissionError("Final-commit rehearsal, replay and isolation test required")
+    rehearsal = (path.parent/row["rehearsal_directory"]).resolve()
+    if not rehearsal.is_relative_to(root):
+        raise PermissionError("Rehearsal must be in the offline archive")
+    folders = [(rehearsal/"carrier-1"/"1","1","1")]
+    for ranks in ("1-5","6-10","11-15","16-18"):
+        folders.extend((rehearsal/"carrier-1"/ranks/s,"1/"+ranks,s) for s in ("2","3","4a","4b","4c"))
+    for folder, group, stage in folders:
+        checksum = check(folder,group,stage)
+        if (row["manifests"].get(folder.relative_to(rehearsal).as_posix())!=checksum
+                or json.loads((folder/"execution.json").read_bytes())["source_commit"]!=head):
+            raise PermissionError("Final-commit rehearsal manifest differs")
+
+
 def authorize(carrier, registration=None, authorization=None, *, rehearsal=False):
-    if type(carrier) is not int or carrier < 1:
+    # None admits only the formal all-external carrier-ID routing pass.
+    if carrier is not None and (type(carrier) is not int or carrier < 1):
         raise ValueError("Positive numeric carrier ID required")
     if rehearsal and carrier == 1 and registration is None and authorization is None:
         return
@@ -25,8 +64,8 @@ def authorize(carrier, registration=None, authorization=None, *, rehearsal=False
         raise PermissionError("Committed authorization required")
     if committed(authorization) != root or FROZEN_SHA256 not in authorization.read_text(encoding="utf-8").split():
         raise PermissionError("Authorization does not bind the frozen registration")
-    ids = re.findall(r"^授权承运人 = ([0-9]+(?:,[0-9]+){4})$", authorization.read_text(encoding="utf-8"), re.M)
-    if len(ids)!=1 or carrier not in map(int,ids[0].split(",")):
+    scopes = re.findall(r"^授权承运人 = (.+)$", authorization.read_text(encoding="utf-8"), re.M)
+    if scopes != ["承运人1以外全部五家"] or carrier == 1:
         raise PermissionError("Carrier outside the authorized list")
     body = registration.read_text(encoding="utf-8")
     parents = git(STUDY, "rev-list", "--parents", "-n", "1", "HEAD").decode().split()
@@ -40,6 +79,7 @@ def authorize(carrier, registration=None, authorization=None, *, rehearsal=False
             or old.count(marker) != 1
             or old.replace(marker, marker[:-1] + FROZEN_SHA256.encode() + b'"') != git(STUDY, "show", "HEAD:" + path)):
         raise PermissionError("Only the frozen digest may differ from P")
+    _opening_evidence(root,authorization,parents[0])
     return root
 
 
@@ -76,6 +116,7 @@ def summarize(by_carrier, exposure_decision):
                              constructed=tally["按构造守住"], unevaluable=tally["不可评"],
                              informative=n, failed=tally["未守住"],
                              reproduced=(2*tally["未守住"] >= n) if n else None,
+                             partial_groups=[g for g in groups if not g["full"]],
                              exposed=carrier in exposure_decision["exposed"])
     if len(rows) != 5:
         raise ValueError("Five external carriers must be accounted for")

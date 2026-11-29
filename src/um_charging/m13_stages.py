@@ -15,8 +15,7 @@ def _delivery_dates(path):
 
 def _price_file(day, sources):
     matches = [p for p in sources if day in _delivery_dates(p)]
-    if len(matches) > 1:
-        raise ValueError("More than one native price series for this day")
+    # The original three series take precedence over a calendar supplement.
     return matches[0] if matches else None
 
 
@@ -29,7 +28,20 @@ def covered(start, sources):
     if not start:
         return False
     left = date.fromisoformat(start)
-    return all(_price_file(str(left+timedelta(days=i)), sources) is not None for i in range(133))
+    by_source = {}
+    for i in range(133):
+        d = left+timedelta(days=i)
+        path = _price_file(str(d),sources)
+        if path is None:
+            return False
+        a,b = inputs.preparation().day_bounds(d)
+        by_source.setdefault(path,[]).append(dict(date=str(d),start=a.isoformat(),end=b.isoformat(),vehicles=[]))
+    try:
+        for path, days in by_source.items():
+            _prices(days,path)
+    except (ValueError, KeyError):
+        return False
+    return True
 
 
 def periods(days, sources):
