@@ -85,7 +85,7 @@ def minimum_site_energy(truck, site, kw, spec):
     site_energy = sum(changes[i]-offset[i] for i,e in enumerate(events) if e[2]==site)
     if abs(q-site_energy)>1e-7 or q < -1e-7:
         raise ValueError("Battery-side energy differs from the reconstructed charge")
-    return max(0.,q)
+    return float(max(0.,q))
 
 
 def priced_rating(truck, site, spec):
