@@ -15,7 +15,9 @@ def test_continuous_ratings_recover_the_published_pairs_and_failures():
                         assert study.round_to_menu(value["kw"]) == value["priced_kw"]
                         if value["kw"] is not None:
                             assert abs(value["kw"]*10-round(value["kw"]*10)) < 1e-7
-            study.check_ratings(weeks,source[group]["required_ratings_kw"][phase])
+            paired = [{site: r["sites"][site]["priced_kw"] for site in study.ss.SITES}
+                      for rows in weeks.values() for r in rows]
+            assert paired == source[group]["required_ratings_kw"][phase]
     segments = study.read(study.CASE/"external_segments.json")["segments"]
     grid = {d.label:d for d in study.rules.GRID}
     study.check_published_segments(segments,groups,grid,study.ss.eb.DEFAULT_SPEC)
