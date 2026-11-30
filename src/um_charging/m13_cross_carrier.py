@@ -11,7 +11,7 @@ from unittest.mock import patch
 import os
 
 from . import m10_evidence as evidence, m11_external_inputs as inputs, m13_gate as gate, site_sizing as ss
-from . import m13_projection as projection, m13_stages as stages, m13_reporting
+from . import m13_projection as projection, m13_stages as stages, m13_reporting, m13_solver
 from .m11_external_evidence import Ledger
 from .m11_external_seal import check, digest, git, put, seal
 from .m11_external_run import proof_inventory
@@ -44,6 +44,9 @@ def _workers(peak):
 
 
 class StageLedger(Ledger):
+    def __init__(self,folder,deadline,verify=False):
+        super().__init__(folder,deadline,verify,worker=m13_solver.weekly_work)
+
     def batch(self,pairs):
         try:
             return super().batch(pairs)
@@ -413,6 +416,7 @@ def main():
     p.add_argument("--source",type=Path)
     p.add_argument("--verify",action="store_true")
     args = p.parse_args()
+    m13_solver.initialize()
     if not args.rehearse_from and not args.verify and args.hours!=12:
         p.error("Formal execution requires a twelve-hour launch window")
     if args.hours:

@@ -226,3 +226,19 @@ def test_unavailable_sizing_rule_leaves_primary_selection(monkeypatch):
     assert result["registration_gate"]=="passed" and result["choices"]["new"]==[label]
     assert set(lock["choices"])=={"cheapest"} and lock["choices"]["cheapest"]["design"]==label
     assert lock["error"]["message"]=="规则不可算" and "private" not in str(lock)
+
+
+def test_sizing_lp_then_single_thread_milp():
+    import warnings
+    from scipy.optimize import linprog
+    from um_charging import m10_evidence, m13_rules, m13_solver
+    m13_solver.initialize()
+    assert linprog([1.],method="highs").status==0  # A previously initialized default scheduler.
+    truck = {"trips":[(0,60,20.01,1)],"windows":[(60,120,stages.study.ss.PORT)]}
+    site = stages.study.ss.PORT
+    q = m13_rules.minimum_site_energy(truck,site,22.3,stages.study.ss.eb.DEFAULT_SPEC)
+    assert q==pytest.approx(20.01)
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore",message="Unrecognized options detected.*")
+        result = m10_evidence._configured_milp([1.],integrality=[1],options={})
+    assert result.status==0

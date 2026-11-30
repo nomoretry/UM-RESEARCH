@@ -11,6 +11,7 @@ from scipy.optimize import Bounds, LinearConstraint
 
 from . import m10_evidence as evidence, m11_external_study as study
 from . import m11_rules as rules, m12_recourse as topup, m13_rules as sizing, site_sizing as ss
+from . import m13_solver
 from .m11_external_seal import put
 from .m11_rule_evidence import period_digest
 
@@ -121,6 +122,7 @@ def layer(directory, period, fixed, row, count, *, deadline=None, replay=False):
             raise ValueError("Top-up start record differs")
         body = topup.read_proof(directory, row, count)
     else:
+        m13_solver.initialize()
         with warnings.catch_warnings():
             warnings.filterwarnings("ignore", message="Unrecognized options detected.*", category=RuntimeWarning)
             result = evidence._configured_milp(model.cost, integrality=model.integer,

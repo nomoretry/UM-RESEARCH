@@ -4,10 +4,13 @@ from collections import Counter
 from fractions import Fraction
 import json
 import math
+import warnings
 from pathlib import Path
 
 import numpy as np
-from scipy.optimize import linprog
+from scipy.optimize import OptimizeWarning, linprog
+
+from . import m13_solver, m10_evidence
 
 from . import m11_rules as rules, service_gap
 from . import site_sizing as ss
@@ -74,8 +77,11 @@ def minimum_site_energy(truck, site, kw, spec):
                 const -= offset[i]
     bounds = [(spec.reserve_kwh,spec.capacity_kwh)]*n
     bounds[-1] = (spec.boundary_kwh,spec.boundary_kwh)
-    result = linprog(cost,A_ub=np.vstack([delta,-delta]),b_ub=np.r_[hi,-lo],
-                     bounds=bounds,method="highs")
+    m13_solver.initialize()
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore",message="Unrecognized options detected.*",category=OptimizeWarning)
+        result = linprog(cost,A_ub=np.vstack([delta,-delta]),b_ub=np.r_[hi,-lo],
+                         bounds=bounds,method="highs",options={"threads":m10_evidence.SOLVER_OPTIONS["threads"]})
     if not result.success:
         raise ValueError(f"Minimum-energy calculation has no optimum: {result.message}")
     changes = delta @ result.x
