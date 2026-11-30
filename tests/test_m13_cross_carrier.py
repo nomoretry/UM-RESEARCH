@@ -35,7 +35,7 @@ def test_seal_denies_before_path_access(tmp_path,monkeypatch):
 def synthetic(path,variant):
     all_rows = []
     for v in ("101","12","44","92","2","300"):
-        for track, day in enumerate(("2022-02-07","2022-02-08","2022-04-30","2022-05-03","2022-07-01"),1):
+        for track, day in enumerate(("2021-10-04","2022-01-03","2022-04-30","2022-05-03","2022-07-01"),1):
             all_rows.append([v,str(int(v)*10+track),"1",day+"T10:00:00+01:00",day+"T11:00:00+01:00",
                              "True" if track%2 else "False","True","20"])
     forbidden = [[f"PRIVATE-{i}", "bad-track", carrier,"BAD TIME","BAD DATE","NA","NA","private \nvalue"]
@@ -55,7 +55,7 @@ def test_ingress_is_byte_invariant_for_all_outputs(tmp_path,capsys):
         path = tmp_path/f"synthetic{variant}.csv"
         synthetic(path,variant)
         result = projection._project(path,1)
-        assert result["different_calendar"] and result["start"]=="2022-02-07"
+        assert not result["different_calendar"] and result["start"]=="2021-09-27"
         assert list(result["groups"])==["1-5","6-6"]
         assert result["groups"]["1-5"]["roster"]==["2","12","44","92","101"]
         out = {"first":result}

@@ -5,6 +5,7 @@ from datetime import date, timedelta
 import hashlib
 import csv
 import io
+import re
 
 from .m11_external_inputs import preparation
 from .m11_external_seal import digest
@@ -15,33 +16,59 @@ DEFAULT_START = date(2021, 9, 27)
 WEEK = timedelta(weeks=1)
 
 
-def _routed(path, carrier):
-    """Physical cursors are volatile. Only authorized local ordinals enter seals."""
+class SourceFieldError(ValueError):
+    def __init__(self, field):
+        self.field = field
+        super().__init__(field)
+
+
+_FIELD = re.compile(rb'("(?:[^"]|"")*"|[^,\r\n]*)(?:,|\r?\n|\Z)')
+
+
+def _routed(path, carrier, *, offsets_only=False):
+    """Inspect only the carrier key before decoding an admitted record."""
     with path.open("rb") as stream:
-        chunks = []
-        def lines():
-            while line := stream.readline():
-                chunks.append(line)
-                yield line.decode("utf-8")
-        reader = csv.reader(lines(), strict=True)
-        names = next(reader)
-        if len(set(names)) != len(names):
-            raise ValueError("Duplicate CSV column")
+        names = next(csv.reader([stream.readline().decode("utf-8")],strict=True))
+        if len(set(names))!=len(names) or "freight_forwarder" not in names:
+            raise SourceFieldError("freight_forwarder")
         column = names.index("freight_forwarder")
+        target = str(carrier).encode("ascii")
         index = 0
         while True:
             offset = stream.tell()
-            chunks.clear()
-            fields = next(reader,None)
-            if fields is None:
+            raw = stream.readline()
+            if not raw:
                 return
+            # Count CSV quote delimiters only to find the end of a record.
+            while raw.count(b'"') % 2:
+                more = stream.readline()
+                if not more:
+                    raise SourceFieldError("record")
+                raw += more
+            pos = 0
+            for _ in range(column+1):
+                match = _FIELD.match(raw,pos)
+                if match is None:
+                    raise SourceFieldError("freight_forwarder")
+                pos = match.end()
+            key = match[1].strip(b'"')
             if carrier is None:
-                if fields[column] != "1":
-                    yield int(fields[column])
+                if key != b"1":
+                    if not key.isdigit():
+                        raise SourceFieldError("freight_forwarder")
+                    yield int(key)
                 continue
-            if fields[column] != str(carrier):
+            if key != target:
                 continue
-            yield index, names, fields, chunks, offset, stream.tell()-offset
+            if offsets_only:
+                yield index,names,offset,len(raw)
+                index += 1
+                continue
+            try:
+                fields, = csv.reader(io.StringIO(raw.decode("utf-8")),strict=True)
+            except (ValueError,UnicodeError,csv.Error):
+                raise SourceFieldError("record") from None
+            yield index,names,fields,(raw,),offset,len(raw)
             index += 1
 
 
@@ -54,9 +81,20 @@ def discover(path, registration, authorization):
 
 
 def calendar_start(weekly):
-    if any(weekly.get(DEFAULT_START + i*WEEK, 0) for i in range(19)):
-        return DEFAULT_START
-    return min((w for w, n in weekly.items() if n), default=None)
+    return DEFAULT_START if any(weekly.get(DEFAULT_START+i*WEEK,0) for i in range(19)) else None
+
+
+def _metadata(prep,row):
+    for field in ("vehicle_id","track_id"):
+        if not row[field].isascii() or not row[field].isdecimal():
+            raise SourceFieldError(field)
+    for field,parse in (("start_time",prep.timestamp),("stop_time",prep.timestamp),
+                        ("home_base",prep.flag),("industrial_area",prep.flag)):
+        try:
+            parse(row[field])
+        except (TypeError,ValueError,OverflowError):
+            raise SourceFieldError(field) from None
+    return prep.metadata(row)
 
 
 def _bounds(start):
@@ -86,17 +124,24 @@ def _project(path, carrier, locator=None):
     for index, names, fields, chunks, offset, length in _routed(path, carrier):
         if locator is not None:
             locator[index] = (names,offset,length)
+        if len(names)!=len(fields):
+            raise SourceFieldError("record")
         row = dict(zip(names,fields,strict=True))
+        for field in ("vehicle_id","track_id","start_time","stop_time","home_base","industrial_area",prep.ENERGY):
+            if field not in row:
+                raise SourceFieldError(field)
         v = row["vehicle_id"]
-        trip = prep.metadata(row)
+        trip = _metadata(prep,row)
         records[v].append(trip)
         references[v].append((index, digest(b"".join(chunks)), trip))
     weekly = Counter()
     for trips in records.values():
         trips.sort(key=lambda t: (t.start, int(t.track_id)))
         good, _ = prep.classify(trips)
-        weekly.update(d - timedelta(days=d.weekday()) for d in good)
-    start = calendar_start(weekly)
+        weekly.update(d - timedelta(days=d.weekday()) for d in good
+                      if DEFAULT_START <= d < DEFAULT_START+19*WEEK)
+    active = calendar_start(weekly) is not None
+    start = DEFAULT_START
     groups = {}
     for ranks, vehicles in group_rosters(records).items():
         local = {v: records[v] for v in vehicles}
@@ -122,17 +167,17 @@ def _project(path, carrier, locator=None):
                         elif t.start.date() < left <= t.end.date():
                             day = left
                             while day <= t.end.date() and day < right:
-                                crossing[str(day)].append(v)
+                                crossing[str(day)].append((idx,v))
                                 day += timedelta(days=1)
-                sections[phase] = dict(records=sorted(rows), crossing=dict(crossing))
+                sections[phase] = dict(records=sorted(rows), crossing={d:[v for _,v in sorted(items)] for d,items in crossing.items()})
         train = sum(x["complete"] for x in counts[:12])
         test = sum(x["complete"] for x in counts[12:])
         groups[ranks] = dict(roster=vehicles, weeks=counts, selection=train, evaluation=test,
                              passed=train >= 68 and test >= 28 and sites == {"PORT", "WAREHOUSE"},
                              sites=sorted(sites), boundary=bounds, indices=sections)
     return dict(carrier=carrier, vehicle_count=len(records), start=str(start) if start else None,
-                different_calendar=start is not None and start != DEFAULT_START,
-                complete_by_week={str(w): n for w, n in sorted(weekly.items())}, groups=groups)
+                different_calendar=not active,
+                complete_by_week={str(start+i*WEEK):weekly[start+i*WEEK] for i in range(19)}, groups=groups)
 
 
 def project(path, carrier, registration, authorization, *, locator=None):
@@ -169,7 +214,7 @@ def _days(records, start, phase, section, bounds, preceding, truncate):
 def _locator(path, carrier):
     # Rebuild routing only on an interrupted run. No identity, timestamp,
     # stop flag or energy field is interpreted when constructing this table.
-    return {idx:(names,offset,length) for idx,names,_,_,offset,length in _routed(path,carrier)}
+    return {idx:(names,offset,length) for idx,names,offset,length in _routed(path,carrier,offsets_only=True)}
 
 
 def _phase(path, carrier, group, start, phase, preceding, locator=None):

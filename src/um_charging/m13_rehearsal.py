@@ -1,5 +1,4 @@
 """References and read-only regression checks for the authorized carrier-one rehearsal."""
-from pathlib import Path
 import math
 
 from . import m11_external_inputs as inputs, m11_external_study as study, m12_recourse as topup
@@ -55,6 +54,37 @@ class Rehearsal:
         require(len(set(flat))==18 and group_rosters(flat)=={k:g["roster"] for k,g in groups.items()}, "numeric ranks")
         return dict(carrier=1, vehicle_count=18, start="2021-09-27", different_calendar=False,
                     complete_by_week=weekly, groups=groups, provenance=self.source)
+
+    def real_first(self, path, carrier):
+        """Rebuild carrier one's stage one, then compare each indexed physical record."""
+        authorize(carrier,rehearsal=True)
+        if carrier!=1:
+            raise PermissionError("Only the development carrier may rehearse")
+        from . import m13_projection as projection
+        import hashlib
+        with path.open("rb") as stream:
+            require(hashlib.file_digest(stream,"sha256").hexdigest()==inputs.preparation().SHA256,"source digest")
+        locator = {}
+        rebuilt = projection._project(path,carrier,locator)
+        stored = self.first()
+        require(rebuilt["vehicle_count"]==stored["vehicle_count"] and rebuilt["complete_by_week"]==stored["complete_by_week"]
+                and set(rebuilt["groups"])==set(stored["groups"]), "carrier counts or rank intervals")
+        summary = {}
+        for group,item in rebuilt["groups"].items():
+            prior = stored["groups"][group]
+            for key in ("roster","weeks","selection","evaluation","boundary","passed"):
+                require(item[key]==prior[key],"stage-one "+key)
+            sizes = {}
+            for phase,section in item["indices"].items():
+                expected = prior["indices"][phase]
+                physical = [[locator[i][1],locator[i][2],sha] for i,sha in section["records"]]
+                require(physical==expected["records"] and section["crossing"]==expected["crossing"],
+                        "phase-scoped source record identity")
+                require(all(locator[i][0]==expected["header"] for i,_ in section["records"]),"source header")
+                sizes[phase] = len(physical)
+            summary[group] = dict(weeks=len(item["weeks"]),complete=[item["selection"],item["evaluation"]],
+                                  indexed_rows=sizes,sites=item["sites"],source_manifest=prior["source_manifest"])
+        return dict(carrier=carrier,vehicles=rebuilt["vehicle_count"],groups=summary,matched=True)
 
     def tasks(self, group, stage):
         self.check_stage(group, stage)

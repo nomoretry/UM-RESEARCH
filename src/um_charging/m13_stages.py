@@ -4,7 +4,7 @@ from functools import lru_cache
 import math
 
 from . import m11_external_inputs as inputs, m11_external_secondary as secondary, m11_external_study as study
-from . import m13_endpoints as methods, m11_rules as rules
+from . import m13_endpoints as methods
 from .m10_inputs import _prices
 
 
@@ -15,13 +15,11 @@ def _delivery_dates(path):
 
 def _price_file(day, sources):
     matches = [p for p in sources if day in _delivery_dates(p)]
-    # The original three series take precedence over a calendar supplement.
     return matches[0] if matches else None
 
 
-def price_sources(extra=None):
-    return tuple(p for p in (inputs.eb.NATIVE, inputs.hi.PRICES,
-                             inputs.hi.PRICES.with_name("native_2022_second_holdout_prices.csv"), extra) if p is not None)
+def price_sources():
+    return inputs.eb.NATIVE,inputs.hi.PRICES,inputs.hi.PRICES.with_name("native_2022_second_holdout_prices.csv")
 
 
 def covered(start, sources):
@@ -59,9 +57,20 @@ def periods(days, sources):
     return result
 
 
-def selection(train, ledger, full, sealed_weeks=None):
+def selection(train, ledger, full, sealed_weeks=None, *, strict=False):
     result = study.annotate(study.select(train,ledger,primary=full)) if train else dict(registration_gate="not_evaluable")
-    lock = methods.select_methods(train, result, sealed_weeks) if result["registration_gate"] == "passed" else None
+    lock = None
+    if result["registration_gate"]=="passed":
+        try:
+            lock = methods.select_methods(train,result,sealed_weeks)
+        except (TimeoutError,study.ss.fc.StudyLimit,PermissionError):
+            raise
+        except Exception as exc:
+            if strict:
+                raise
+            lock = dict(error=dict(type=type(exc).__name__,stage="2",message="规则不可算"),
+                        choices={"cheapest":methods.cheapest_only(result)})
+
     return result, lock
 
 
@@ -81,8 +90,11 @@ def fourth(stage, group, train_days, test_days, bounds, selection, endpoint, loc
     test = periods(test_days, sources)
     if stage == "4c":
         train = periods(train_days,sources)
-        strict = periods(secondary.strict_days(train_days,bounds),sources)
-        result = secondary.execute(train,test,strict,selection,endpoint,ledger,revised=True)
+        from . import m13_secondary
+        result = m13_secondary.execute(train,test,lambda:periods(secondary.strict_days(train_days,bounds),sources),
+                                       selection,endpoint,ledger,fail_fast=historical is not None)
+        if len(result["evaluation_service"])!=len(study.GRID):
+            return dict(secondary=result,rank_among_sizing_designs=None,rank_status="未完成（程序错误）")
         survivor = [(selection["bills"][k]["new"], k) for k in result["all_feasible"]]
         complete = [(b,k) for b,k in survivor if b["upper"] is not None]
         # Possible minima and ranks with crossed endpoints and missing upper bounds.
@@ -96,13 +108,23 @@ def fourth(stage, group, train_days, test_days, bounds, selection, endpoint, loc
         return dict(secondary=result, rank_among_sizing_designs=ranks)
     choices = locked["choices"]
     requested = ["cheapest"] if stage=="4a" else ["E1","E2","E3"]
+    if stage=="4b" and "error" in locked:
+        return dict(by_method={m:dict(status="规则不可算") for m in requested},by_design={})
     selected = sorted({choices[m]["design"] for m in requested} - {None})
     available = dict((earlier or {}).get("by_design",{}))
     missing = [d for d in selected if d not in available]
-    service = study.matrix(test,endpoint["reference"],missing,ledger,"fixed_service",existing=endpoint["service"])
     for label in missing:
-        available[label] = methods.recourse(test,endpoint,service[label],label,directory,group,
-                                            replay=replay,deadline=deadline,historical=historical)
+        try:
+            service = study.matrix(test,endpoint["reference"],[label],ledger,"fixed_service",existing=endpoint["service"])
+            available[label] = methods.recourse(test,endpoint,service[label],label,directory,group,
+                                                replay=replay,deadline=deadline,historical=historical)
+        except (TimeoutError,study.ss.fc.StudyLimit,PermissionError):
+            raise
+        except Exception as exc:
+            if replay:
+                raise
+            available[label] = dict(status="未完成（程序错误）",error=dict(type=type(exc).__name__,stage=stage,
+                                      message="程序错误"),outcome=None,events=None,battery_kwh=None)
     by_method = {}
     for m in requested:
         choice = choices[m]
@@ -111,8 +133,18 @@ def fourth(stage, group, train_days, test_days, bounds, selection, endpoint, loc
         bill = methods.costs(choice,result)
         row = dict(choice=choice, outcome=result["outcome"] if result else None, costs=bill)
         if stage=="4b":
-            base = earlier["by_method"]["cheapest"]
+            hardware = study.GRID[label].hardware() if label else {}
+            covers = bool(label) and all(hardware[s][key]>=v for s,limits in study.ss.BASELINE.hardware().items()
+                                         for key,v in limits.items())
+            row["constructed"] = covers
+            if covers and row["outcome"]=="守住":
+                row["annotation"] = "按构造，无信息"
+            base = earlier.get("by_method",{}).get("cheapest",{"choice":choices["cheapest"],"costs":None})
             row["difference"] = methods.differences(base["costs"],bill,identical=label==base["choice"]["design"])
+            for price_row in row["difference"] or ():
+                low,high = price_row["annual"]
+                price_row["category"] = ("相同" if label==base["choice"]["design"] else
+                    "未定" if None in (low,high) else "低于" if high<0 else "高于" if low>0 else "未定")
         by_method[m] = row
     return dict(by_method=by_method,by_design={k:available[k] for k in selected})
 

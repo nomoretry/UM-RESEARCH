@@ -1,10 +1,11 @@
 """Authorization and counting conventions for the cross-carrier study."""
 from collections import Counter
 import json
+import hashlib
 from pathlib import Path
 import re
 
-from .m11_external_seal import check, committed, digest, git
+from .m11_external_seal import committed, digest, git
 from .m11_external_inputs import STUDY
 
 
@@ -40,11 +41,40 @@ def _opening_evidence(root, authorization, head):
     folders = [(rehearsal/"carrier-1"/"1","1","1")]
     for ranks in ("1-5","6-10","11-15","16-18"):
         folders.extend((rehearsal/"carrier-1"/ranks/s,"1/"+ranks,s) for s in ("2","3","4a","4b","4c"))
-    for folder, group, stage in folders:
-        checksum = check(folder,group,stage)
-        if (row["manifests"].get(folder.relative_to(rehearsal).as_posix())!=checksum
+    if set(row["manifests"])!={f.relative_to(rehearsal).as_posix() for f,_,_ in folders}:
+        raise PermissionError("Incomplete final rehearsal inventory")
+    entries = git(root,"ls-tree","-rz","HEAD","--",rehearsal.relative_to(root).as_posix())
+    tracked = {}
+    for entry in entries.split(b"\0"):
+        if entry:
+            meta,name = entry.split(b"\t",1)
+            mode,kind,oid = meta.split()
+            if kind!=b"blob" or mode not in (b"100644",b"100755"):
+                raise PermissionError("Unexpected rehearsal entry type")
+            tracked[name.decode("utf-8")] = oid.decode()
+    actual = {f.relative_to(root).as_posix() for f in rehearsal.rglob("*") if f.is_file()}
+    if set(tracked)!=actual:
+        raise PermissionError("Rehearsal directory is not completely committed")
+    hashed = {}
+    for name,oid in tracked.items():
+        path = root/name
+        if not path.resolve().is_relative_to(rehearsal):
+            raise PermissionError("Rehearsal artifact escapes its directory")
+        raw = path.read_bytes()
+        algorithm = "sha1" if len(oid)==40 else "sha256"
+        if hashlib.new(algorithm,b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()!=oid:
+            raise PermissionError("Working copy differs from committed rehearsal")
+        hashed[name] = digest(raw)
+    for folder,group,stage in folders:
+        manifest = json.loads((folder/"manifest.json").read_bytes())
+        checksum = hashed[(folder/"manifest.json").relative_to(root).as_posix()]
+        if (manifest["cohort"]!=group or manifest["stage"]!=stage
+                or row["manifests"].get(folder.relative_to(rehearsal).as_posix())!=checksum
                 or json.loads((folder/"execution.json").read_bytes())["source_commit"]!=head):
             raise PermissionError("Final-commit rehearsal manifest differs")
+        for name,expected in manifest["files"].items():
+            if Path(name).name!=name or hashed.get((folder/name).relative_to(root).as_posix())!=expected:
+                raise PermissionError("Rehearsal file digest differs")
 
 
 def authorize(carrier, registration=None, authorization=None, *, rehearsal=False):
@@ -64,10 +94,21 @@ def authorize(carrier, registration=None, authorization=None, *, rehearsal=False
         raise PermissionError("Committed authorization required")
     if committed(authorization) != root or FROZEN_SHA256 not in authorization.read_text(encoding="utf-8").split():
         raise PermissionError("Authorization does not bind the frozen registration")
+    consent = authorization.read_text(encoding="utf-8")
+    words = re.findall(r"^同意原话 = (\S[^\n]*)$",consent,re.M)
+    when = re.findall(r"^同意时间 = (\S+)$",consent,re.M)
+    from datetime import datetime
+    if len(words)!=1 or len(when)!=1 or datetime.fromisoformat(when[0]).tzinfo is None:
+        raise PermissionError("Dated explicit consent required")
     scopes = re.findall(r"^授权承运人 = (.+)$", authorization.read_text(encoding="utf-8"), re.M)
-    if scopes != ["承运人1以外全部五家"] or carrier == 1:
+    if scopes != ["承运人1以外全部承运人"] or carrier == 1:
         raise PermissionError("Carrier outside the authorized list")
     body = registration.read_text(encoding="utf-8")
+    for filename in ("EXECUTION_PLAN_M13.md","APPENDIX_RULES_M13.md"):
+        path = registration.parent/filename
+        values = re.findall("^"+re.escape(filename)+r" SHA-256 = ([a-f0-9]{64})$",body,re.M)
+        if committed(path)!=root or values!=[digest(path.read_bytes())]:
+            raise PermissionError("Frozen companion digest differs")
     parents = git(STUDY, "rev-list", "--parents", "-n", "1", "HEAD").decode().split()
     if len(parents) != 2 or re.findall(r"^执行代码 P = ([a-f0-9]{40})$", body, re.M) != parents[1:]:
         raise PermissionError("Execution must be the registered direct child")
@@ -91,14 +132,16 @@ def group_rosters(vehicles):
 
 
 def exposure(counts, public_count):
-    if len(counts) != 6 or 1 not in counts or counts[1] != 18 or sum(counts.values()) != 150:
-        raise ValueError("All six sealed counts must agree with public aggregates")
-    if any(type(x) is not int or x <= 0 for x in counts.values()):
-        raise ValueError("Invalid carrier counts")
+    known = [v for v in counts.values() if v is not None]
+    if any(type(x) is not int or x < 0 for x in known):
+        raise ValueError("Invalid vehicle count")
+    total = sum(known) if len(known)==len(counts) else None
     if public_count is not None and (type(public_count) is not int or public_count < 1):
         raise ValueError("A documented fleet size or null is required")
-    matches = sorted(k for k, v in counts.items() if v == public_count)
-    return dict(matches=matches, exposed=[] if matches == [1] else matches,
+    matches = sorted(k for k, v in counts.items() if v is not None and v == public_count)
+    return dict(public_total=150,sum_of_counts=total,agrees=(total==150 if total is not None else None),
+                external_carriers=len(counts)-int(1 in counts),expected_external_carriers=5,
+                missing_counts=sorted(k for k,v in counts.items() if v is None),matches=matches, exposed=[] if matches == [1] else matches,
                 subtitle="" if matches else "既有接触未能定位到具体承运人")
 
 
@@ -118,8 +161,6 @@ def summarize(by_carrier, exposure_decision):
                              reproduced=(2*tally["未守住"] >= n) if n else None,
                              partial_groups=[g for g in groups if not g["full"]],
                              exposed=carrier in exposure_decision["exposed"])
-    if len(rows) != 5:
-        raise ValueError("Five external carriers must be accounted for")
 
     def counts(omit=None):
         selected = [r for c, r in rows.items() if c != omit and not r["exposed"] and r["informative"]]

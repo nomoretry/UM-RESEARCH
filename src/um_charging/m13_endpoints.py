@@ -20,7 +20,7 @@ EVENT_FEES = (50, 150, 300)
 
 
 def minimum_energy(truck, site, kw, spec):
-    """Verify R041's LP by a backwards feasible interval and a forward least-cost dispatch."""
+    """Verify the single-site energy optimum by a backwards feasible interval and a forward least-cost dispatch."""
     events = sorted([(a,b,s,None) for a,b,s in truck["windows"]]
                     + [(a,b,None,e) for a,b,e,_ in truck["trips"]], key=lambda e:e[:2])
     limits = []
@@ -49,6 +49,18 @@ def minimum_energy(truck, site, kw, spec):
     return charged
 
 
+def sizing_bills(selection):
+    return {k: [v["new"]["lower"], v["new"]["upper"]] for k,v in selection["bills"].items()
+             if v["new"]["upper"] is not None and study.service(selection["service"][k].values()) == "feasible"}
+
+
+def cheapest_only(selection):
+    bills = sizing_bills(selection)
+    name = min(bills,key=lambda k:(bills[k][1],rules.order(study.GRID[k]),k),default=None)
+    return dict(requirements={},design=name,sizing_bill=bills.get(name),no_solution=name is None,
+                premium=None if name is None else [0.,0.])
+
+
 def select_methods(periods, selection, sealed_weeks=None):
     """Only accepts selection-period inputs. A sealed LP value is independently certified on replay."""
     spec = ss.eb.DEFAULT_SPEC
@@ -70,16 +82,14 @@ def select_methods(periods, selection, sealed_weeks=None):
                 q = (sealed_weeks[week][index]["sites"][s]["minimum_battery_kwh"] if sealed_weeks is not None
                      else sizing.minimum_site_energy(truck, s, kw, spec))
                 if not math.isfinite(q) or abs(q-minimum_energy(truck, s, kw, spec)) > 1e-6:
-                    raise ValueError("R041 minimum energy differs from the independent interval calculation")
+                    raise ValueError("Minimum site energy differs from the independent interval calculation")
                 value.update(minimum_battery_kwh=q, scaled=sizing.requirements(scaled, s, spec))
                 sites[s] = value
             rows.append(dict(segment=index+1, dates=[d for d,_ in segment], sites=sites))
         weeks[week] = rows
     if sealed_weeks is not None and weeks != sealed_weeks:
         raise ValueError("Selection-period E ingredients differ on replay")
-    bills = {k: [v["new"]["lower"], v["new"]["upper"]] for k,v in selection["bills"].items()
-             if v["new"]["upper"] is not None and study.service(selection["service"][k].values()) == "feasible"}
-    return dict(weeks=weeks, choices=sizing.select(weeks, bills, study.GRID, spec.efficiency))
+    return dict(weeks=weeks, choices=sizing.select(weeks, sizing_bills(selection), study.GRID, spec.efficiency))
 
 
 def layer(directory, period, fixed, row, count, *, deadline=None, replay=False):
@@ -149,20 +159,26 @@ def recourse(periods, endpoint, statuses, design, directory, group, *, replay=Fa
             used[key] = hashlib.sha256(artifact.read_bytes()).hexdigest()
             return value
         first = run(None)
+        if first is not None and first["status"]==2:
+            weeks.append(dict(week=w,service=state,status="补电不可行",events=None,battery_kwh=None))
+            continue
         n = topup.integer_optimum(first)
         second = run(n) if n is not None else None
         events = [n,n] if n is not None else [0,None] if first is None else [math.ceil(first["lower"]-1e-6),first["upper"]]
         kwh = [0.,None] if second is None else [second["lower"],second["upper"]]
         weeks.append(dict(week=w, service=state, events=events, battery_kwh=kwh))
     def total(field):
+        if any(w[field] is None for w in weeks):
+            return None
         return [math.fsum(w[field][i] for w in weeks) if all(w[field][i] is not None for w in weeks) else None
                 for i in (0,1)]
-    return dict(weeks=weeks, events=total("events"), battery_kwh=total("battery_kwh"), proofs=used,
+    return dict(status="补电不可行" if any(w["events"] is None for w in weeks) else "bounded",
+                weeks=weeks, events=total("events"), battery_kwh=total("battery_kwh"), proofs=used,
                 outcome=study.verdict([design], {design:statuses}))
 
 
 def costs(choice, result):
-    if choice["design"] is None:
+    if choice["design"] is None or not result or result.get("events") is None or result.get("battery_kwh") is None:
         return None
     n, u = result["events"], result["battery_kwh"]
     return [dict(price=p, event_fee=f, annual=[
