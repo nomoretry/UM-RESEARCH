@@ -9,7 +9,7 @@ from .m11_external_seal import committed, digest, git
 from .m11_external_inputs import STUDY
 
 
-FROZEN_SHA256 = ""
+FROZEN_SHA256 = "5f42a1d3cb96128b726500b5785cec657c8b6844d088e866c6a438d40e2e2fec"
 
 
 def _opening_evidence(root, authorization, head):
