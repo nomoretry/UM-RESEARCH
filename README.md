@@ -8,6 +8,8 @@
 
 **三项核心结论**：（1）返港集中补电受接口时段制约时，单独扩容无效，须增设接口；（2）300 kWh 德国车队情景下，第二个独立 50 kW 港区接口不能多完成车日，运行节费远低于整机年成本；（3）在同一承运人的三个 5 车子车队里（1–5 号车两次按时间顺序的留出，6–10、11–15 号车各一次预登记的外部检验），样本内年费最低的设施都没守住之后几周的登记任务；1–5 号车的完整周已用完，本项目**没有经样本外验证的推荐规模**。文末给出 [Windows 快速复算](#6-windows-快速复算) 与 [研究报告与证据索引](#5-研究报告与证据索引)。
 
+在预登记的日历和门槛下，未接触承运人中没有可评的完整子车队，跨承运人检验的证据有限。
+
 初次访问请先阅读 [仓库导览](docs/GUIDE.md#中文)（5 分钟／半小时／完整复核路线、目录地图与证据等级说明）。
 
 ### 1. 什么时候必须增加接口
@@ -72,6 +74,7 @@
 | 两站功率联合选型 | [规划期选型](studies/fleet-service/site_sizing.md) | 6 周规划期 12 个计费口径的粗/细网格选型、下界排除与门槛价 |
 | 两次留出检验 | [第一折留出](studies/fleet-service/holdout_test.md) · [第二折留出](studies/fleet-service/second_holdout.md) | 固定设施的两次按时间顺序留出检验、机理诊断与预登记封存核验 |
 | 外部检验 | [外部检验](studies/fleet-service/external_test.md) · [机器可读结果](studies/fleet-service/external_test.json) | 6–18 号车封存后按预登记流程检验一次：两个可评子车队都未守住，一个不可评 |
+| 跨承运人检验 | [封存结果](studies/fleet-service/cross_carrier_test.md) | 逐家和逐组计数，另列已接触承运人 |
 | 服务模型与事后评估 | [完整模型](studies/fleet-service/MODEL.md) · [可靠性](studies/fleet-service/reliability_check.md) · [途中补电](studies/fleet-service/recourse_requirement.md) | 汇总和图的生成脚本保存在离线归档。公开 JSON 可核对表中数字。 |
 | 缺口机理与敏感性 | [段末电量约定](studies/fleet-service/boundary_sensitivity.md) · [归档数字摘要](studies/fleet-service/m11_summary.json) | 1–5 号车的缺口机理、段末约定、四条定容规则、缺口罚金、断点、耗电与价格敏感性 |
 | 模型与独立论文复算 | [数学模型](docs/model/FORMULATION.md) · [米兰城市配送论文复算](studies/fresia-2025/) | MILP 完整约束公式及独立于 UM 车队的 Fresia 缩例复算 |
@@ -96,6 +99,8 @@ python -m um_charging.connector_value
 This repository studies **two-site (port and warehouse) charging infrastructure sizing for heavy-duty electric trucks under fixed transport duties**. Holding service, battery limits, grid connections, connector counts, and charging windows fixed, it compares total investment and operating cost for completing the same service to test when operational flexibility substitutes for capacity expansion. The main empirical case pairs recorded German trips and simulated trip energies for five trucks of one carrier (trucks 1–5, DT-CARGO / TUMFTM) with contemporaneous native DE-LU day-ahead prices (SMARD); an external test uses trucks 6–18 of the same carrier. A four-hour three-truck synthetic benchmark and a separate Milan urban-delivery paper replication are also included.
 
 **Three headline findings:** (1) when bunched port returns exceed available connector-slots, grid expansion alone fails and an added connector is required; (2) in the 300 kWh German fleet scenario, a second independent 50 kW port connector adds zero vehicle-days and its operating savings fall far short of standalone charger cost; (3) in three five-truck sub-fleets of one carrier (two chronological holdouts for trucks 1–5, one preregistered external test each for trucks 6–10 and 11–15), the lowest-cost in-sample build did not complete all registered duties in the following weeks; all full weeks of trucks 1–5 are used, and the study has **no sizing recommendation validated out of sample**. See [Reproduce in Windows PowerShell](#6-reproduce-in-windows-powershell) and the [Studies and evidence index](#5-studies-and-evidence-index) below.
+
+Under the registered calendar and thresholds, no previously unexposed carrier had an evaluable full subfleet, so cross-carrier evidence is limited.
 
 New readers can start with the [Repository Guide](docs/GUIDE.md#english) (five-minute, half-hour, and full-audit paths, directory map, and evidence tiers).
 
@@ -161,6 +166,7 @@ Freezing the German fleet’s grid connections (100 kW port, 75 kW warehouse) an
 | Two-site power sizing | [Planning-period sizing](studies/fleet-service/site_sizing.md) | Six-week coarse/refined grid sizing across 12 billing cases, lower bounds, and price thresholds |
 | Two chronological holdouts | [First holdout](studies/fleet-service/holdout_test.md) · [Second holdout](studies/fleet-service/second_holdout.md) | Fixed-facility out-of-sample tests, gap diagnosis, and preregistered sealing checks |
 | External test | [External test](studies/fleet-service/external_test.md) · [Machine-readable results](studies/fleet-service/external_test.json) | Trucks 6–18 sealed and tested once under preregistered rules: two evaluable sub-fleets failed, one not evaluable |
+| Cross-carrier test | [Sealed results](studies/fleet-service/cross_carrier_test.md) | Carrier and subfleet counts, with the previously exposed carrier reported separately |
 | Gap diagnosis and sensitivity | [End-of-segment rule (Chinese)](studies/fleet-service/boundary_sensitivity.md) · [Archived results summary](studies/fleet-service/m11_summary.json) | Trucks 1–5: gap diagnosis, end-of-segment rule, four sizing rules, shortfall penalties, recording gaps, energy and price sensitivity |
 | Service model and post hoc assessment | [Model](studies/fleet-service/MODEL.md) · [Reliability](studies/fleet-service/reliability_check.md) · [En-route charging](studies/fleet-service/recourse_requirement.md) | The scripts that generate the summaries and figures are archived offline. The public JSON files provide the figures used in the tables. |
 | Model and Milan replication | [Mathematical model](docs/model/FORMULATION.md) · [Separate Milan paper replication](studies/fresia-2025/) | Full MILP formulation and a separate reduced replication of Fresia et al. |

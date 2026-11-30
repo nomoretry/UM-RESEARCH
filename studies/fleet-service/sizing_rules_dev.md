@@ -1,5 +1,7 @@
 # 事后评估（开发用） · 四种车队充电定容办法
 
+三条定容办法的外部结果仅来自已接触承运人，未接触承运人中没有可用于办法比较的组。[跨承运人封存检验](cross_carrier_test.md)
+
 这四种办法写于承运人 1 的结果公开之后。这里的表现属于开发用事后评估，不算检验。检验留给其他承运人。所有选择只使用前 12 周；所选设施固定后，再查其后 7 周登记服务和补电需求。
 
 每个登记段的 r 是本站使单车可行的最小 0.1 kW 刻度，另一站取菜单最大配置。单车上限 50 kW，电池容量 300 kWh，行程储备 30 kWh，段首末 150 kWh，仓库放行 45 分钟，效率 0.9。无需本站充电时 r 为零。超过单车上限时给出失败约束及该处缺口。
@@ -78,6 +80,8 @@
 1–5 子车队仓库的第二大周值为零，按约定取比值 1。
 
 # Post hoc evaluation (development use) · Four fleet charging sizing rules
+
+External results for the three sizing rules came only from the previously exposed carrier. No group from an unexposed carrier contributed to the comparison. [Sealed cross-carrier test](cross_carrier_test.md)
 
 The four rules were written after results for carrier 1 became public. Performance here is a post hoc development assessment and does not count as validation. Validation is reserved for other carriers. Each choice uses only the first 12 weeks. After fixing the chosen builds, we look up registered service and top-ups in the subsequent 7 weeks.
 

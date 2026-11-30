@@ -62,6 +62,7 @@ python -B -m pytest -q -p no:cacheprovider tests/test_published_holdout.py tests
 | 目录 | 存放内容 | 当前定位 |
 |---|---|---|
 | `studies/` | 核心实证研究报告与机器可读 JSON 证据：`fleet-service/`（两站功率选型、两次留出检验、外部检验、数据说明及五项专项敏感性）、`day-ahead/`（第二接口门槛、原生 DE-LU 电价、网费与设备价目输入）、`fresia-2025/`（独立米兰配送论文缩例复算）、`truck-energy/`（合成单程能耗转移敏感性） | **当前结论**（实证主结论以此目录和 `README.md` 为准） |
+| [跨承运人封存检验](../studies/fleet-service/cross_carrier_test.md) | 逐家计数、子车队门槛与已接触者的定容比较 | 预登记检验 |
 | `src/` | `src/um_charging/` 全部研究源码：固定任务 MILP、接口与扩容投资、物理换车、跨日结转、需量结算、选型下界、留出检验与外部检验（分阶段封存）运行及独立回放审计 | **当前代码** |
 | `tests/` | 全量自动化测试套件：单模型手算实例、回放一致性、下界检验、M10、M11 规则与两份留出报告、外部检验报告的数字一致性锁定测试 | **当前测试** |
 | `docs/model/` | 数学模型与合成输入规范：`FORMULATION.md` 为核心 MILP 与物理换车公式说明；`IMPLEMENTATION_MAP.md`、`MINIMAL_INSTANCE.md`、`INVESTMENT_INPUT.md`、`TIMEGRID_INPUT.md` 记录早期合成算例的模型接口与输入格式 | **模型参考**（`FORMULATION.md` 持续有效；其余四份为早期合成模型阶段规范） |
@@ -152,6 +153,7 @@ The table below distinguishes **current findings and active code** from **histor
 | Directory | Contents | Status |
 |---|---|---|
 | `studies/` | Core empirical study reports and machine-readable JSON evidence: `fleet-service/` (two-site power sizing, both holdout tests, the external test, data provenance, and five assumption sensitivities), `day-ahead/` (second-port hurdle, native DE-LU prices, network tariff and equipment cost inputs), `fresia-2025/` (separate reduced Milan paper replication), `truck-energy/` (synthetic leg-energy sensitivity) | **Current findings** (authoritative empirical results alongside `README.md`) |
+| [Sealed cross-carrier test](../studies/fleet-service/cross_carrier_test.md) | Carrier counts, subfleet eligibility and sizing comparisons for the previously exposed carrier | Preregistered test |
 | `src/` | `src/um_charging/`: optimization models, independent replay auditors, tariff settlement, sizing bounds, holdout runners, and the staged external-test runner | **Current code** |
 | `tests/` | Automated test suite covering hand-checked instances, replay verification, lower bounds, M10 and M11 rules, and published-report consistency checks | **Current tests** |
 | `docs/model/` | Mathematical model and synthetic input specifications: `FORMULATION.md` (core MILP constraints C01–C08 and physical changeover); `IMPLEMENTATION_MAP.md`, `MINIMAL_INSTANCE.md`, `INVESTMENT_INPUT.md`, and `TIMEGRID_INPUT.md` (earlier synthetic-model specifications through 2026-11-10) | **Model reference** (`FORMULATION.md` current; the other four document earlier synthetic stages) |
