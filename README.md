@@ -74,7 +74,7 @@
 | 两站功率联合选型 | [规划期选型](studies/fleet-service/site_sizing.md) | 6 周规划期 12 个计费口径的粗/细网格选型、下界排除与门槛价 |
 | 两次留出检验 | [第一折留出](studies/fleet-service/holdout_test.md) · [第二折留出](studies/fleet-service/second_holdout.md) | 固定设施的两次按时间顺序留出检验、机理诊断与预登记封存核验 |
 | 外部检验 | [外部检验](studies/fleet-service/external_test.md) · [机器可读结果](studies/fleet-service/external_test.json) | 6–18 号车封存后按预登记流程检验一次：两个可评子车队都未守住，一个不可评 |
-| 跨承运人检验 | [封存结果](studies/fleet-service/cross_carrier_test.md) | 逐家和逐组计数，另列已接触承运人 |
+| 跨承运人检验 | [封存结果](studies/fleet-service/cross_carrier_test.md) · [预登记文件](studies/fleet-service/preregistration/cross_carrier/README.md) | 逐家和逐组计数，另列已接触承运人 |
 | 服务模型与事后评估 | [完整模型](studies/fleet-service/MODEL.md) · [可靠性](studies/fleet-service/reliability_check.md) · [途中补电](studies/fleet-service/recourse_requirement.md) | 汇总和图的生成脚本保存在离线归档。公开 JSON 可核对表中数字。 |
 | 缺口机理与敏感性 | [段末电量约定](studies/fleet-service/boundary_sensitivity.md) · [归档数字摘要](studies/fleet-service/m11_summary.json) | 1–5 号车的缺口机理、段末约定、四条定容规则、缺口罚金、断点、耗电与价格敏感性 |
 | 模型与独立论文复算 | [数学模型](docs/model/FORMULATION.md) · [米兰城市配送论文复算](studies/fresia-2025/) | MILP 完整约束公式及独立于 UM 车队的 Fresia 缩例复算 |
@@ -166,7 +166,7 @@ Freezing the German fleet’s grid connections (100 kW port, 75 kW warehouse) an
 | Two-site power sizing | [Planning-period sizing](studies/fleet-service/site_sizing.md) | Six-week coarse/refined grid sizing across 12 billing cases, lower bounds, and price thresholds |
 | Two chronological holdouts | [First holdout](studies/fleet-service/holdout_test.md) · [Second holdout](studies/fleet-service/second_holdout.md) | Fixed-facility out-of-sample tests, gap diagnosis, and preregistered sealing checks |
 | External test | [External test](studies/fleet-service/external_test.md) · [Machine-readable results](studies/fleet-service/external_test.json) | Trucks 6–18 sealed and tested once under preregistered rules: two evaluable sub-fleets failed, one not evaluable |
-| Cross-carrier test | [Sealed results](studies/fleet-service/cross_carrier_test.md) | Carrier and subfleet counts, with the previously exposed carrier reported separately |
+| Cross-carrier test | [Sealed results](studies/fleet-service/cross_carrier_test.md) · [preregistration files](studies/fleet-service/preregistration/cross_carrier/README.md) | Carrier and subfleet counts, with the previously exposed carrier reported separately |
 | Gap diagnosis and sensitivity | [End-of-segment rule (Chinese)](studies/fleet-service/boundary_sensitivity.md) · [Archived results summary](studies/fleet-service/m11_summary.json) | Trucks 1–5: gap diagnosis, end-of-segment rule, four sizing rules, shortfall penalties, recording gaps, energy and price sensitivity |
 | Service model and post hoc assessment | [Model](studies/fleet-service/MODEL.md) · [Reliability](studies/fleet-service/reliability_check.md) · [En-route charging](studies/fleet-service/recourse_requirement.md) | The scripts that generate the summaries and figures are archived offline. The public JSON files provide the figures used in the tables. |
 | Model and Milan replication | [Mathematical model](docs/model/FORMULATION.md) · [Separate Milan paper replication](studies/fresia-2025/) | Full MILP formulation and a separate reduced replication of Fresia et al. |

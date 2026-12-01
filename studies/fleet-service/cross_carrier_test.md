@@ -14,11 +14,15 @@
 | 5 | 13 | 2 | 11-13 | 0 | 0 | 0 | 2 | 0 | 0 | 否 | 无法判定 |
 | 6 | 84 | 16 | 81-84 | 0 | 0 | 0 | 16 | 0 | 0 | 否 | 无法判定 |
 
+末栏只对未接触承运人有判定意义。已接触承运人的“否”不计入任何标题计数，也不表示现象在该承运人上未出现或办法得到验证。数据文件中该栏的字段名为 `reproduced`，`null` 表示无法判定。
+
 有信息可判的完整组少于三个，外部检验证据有限。
 
 承运人 6 不可评（日历不同，无冻结电价）。
 
 已接触承运人的结果单列，不进入两种主分母。
+
+预登记正文、执行计划、附录和时间戳证明见[预登记文件](preregistration/cross_carrier/README.md)，机器可读结果见 [cross_carrier_test.json](cross_carrier_test.json)。
 
 ## 问题与观察单位
 
@@ -259,11 +263,15 @@ The Chinese sentences are the registered wording.
 | 5 | 13 | 2 | 11-13 | 0 | 0 | 0 | 2 | 0 | 0 | no | indeterminate |
 | 6 | 84 | 16 | 81-84 | 0 | 0 | 0 | 16 | 0 | 0 | no | indeterminate |
 
-Fewer than three full groups had an informative, determinate outcome. External test evidence is limited.
+The last column is meaningful only for unexposed carriers. The "no" for the previously exposed carrier enters no headline count, and it does not show that the pattern was absent for that carrier or that any rule was validated. The data file names this column `reproduced`; `null` means indeterminate.
+
+Fewer than three full groups had an informative, definite outcome. External test evidence is limited.
 
 Carrier 6 was unevaluable (different calendar, no frozen tariff).
 
 Results for the previously exposed carrier are reported separately and excluded from both primary denominators.
+
+The registered protocol, execution plan, appendix and timestamp proof are in the [preregistration files](preregistration/cross_carrier/README.md). Machine-readable results are in [cross_carrier_test.json](cross_carrier_test.json).
 
 ## Question and units of observation
 
@@ -408,7 +416,7 @@ Previously exposed full groups, E1, p=0.40, f=300: lower 0, same 1, higher 0, un
 
 Previously exposed full groups, E2, p=0.40, f=50: lower 0, same 1, higher 0, undetermined 0. Designs covering the reference 1, top-up infeasible 0.
 
-In previously exposed full groups, E2 maintained service by construction in 1 groups, which is uninformative. Requirements exceeded the menu in 2 groups.
+In previously exposed full groups, E2 maintained service by construction in 1 group, which is uninformative. Requirements exceeded the menu in 2 groups.
 
 Previously exposed full groups, E2, p=0.40, f=150: lower 0, same 1, higher 0, undetermined 0. Designs covering the reference 1, top-up infeasible 0.
 
