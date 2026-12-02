@@ -1,0 +1,1504 @@
+{
+  "classification": "Exploratory post hoc comparison on previously opened carrier data",
+  "carrier": 1,
+  "selection_start": "2021-09-27",
+  "selection_weeks": 12,
+  "evaluation_weeks": 7,
+  "menu_size": 35,
+  "registration_kw": [
+    50,
+    50
+  ],
+  "release_minutes": 45,
+  "annual_weeks": 52,
+  "price_year": 2025,
+  "tolerance_eur": 1e-08,
+  "excluded_vehicle_ranks": [
+    16,
+    18
+  ],
+  "cohorts": {
+    "1-5": {
+      "exact_feasible": 24,
+      "relaxed_feasible": 24,
+      "added": [],
+      "exact_choices": [
+        {
+          "port_kw": 40,
+          "warehouse_kw": 20,
+          "port_connectors": 1
+        }
+      ],
+      "relaxed_choices": [
+        {
+          "port_kw": 40,
+          "warehouse_kw": 20,
+          "port_connectors": 1
+        }
+      ],
+      "same": true,
+      "exact_annual_eur": [
+        17641.58344855511,
+        17641.78728173241
+      ],
+      "relaxed_annual_eur": [
+        17640.558985416945,
+        17640.558985416952
+      ],
+      "exact_minus_relaxed_eur": [
+        1.0244631381574436,
+        1.2282963154648314
+      ],
+      "exact_minus_relaxed_pct": [
+        0.005807092890186549,
+        0.006962425608303402
+      ],
+      "exact_service_of_selections": [
+        {
+          "port_kw": 40,
+          "warehouse_kw": 20,
+          "port_connectors": 1,
+          "selection": "feasible",
+          "evaluation": "未守住"
+        }
+      ],
+      "designs": [
+        {
+          "port_kw": 0,
+          "warehouse_kw": 0,
+          "port_connectors": 0,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 20,
+          "warehouse_kw": 0,
+          "port_connectors": 1,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 0,
+          "warehouse_kw": 20,
+          "port_connectors": 0,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 30,
+          "warehouse_kw": 0,
+          "port_connectors": 1,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 0,
+          "warehouse_kw": 30,
+          "port_connectors": 0,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 40,
+          "warehouse_kw": 0,
+          "port_connectors": 1,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 0,
+          "warehouse_kw": 40,
+          "port_connectors": 0,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 20,
+          "warehouse_kw": 20,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            17725.647838356286,
+            17725.822642369534
+          ],
+          "relaxed_bill": [
+            17727.822303373683,
+            17727.82230337369
+          ]
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 0,
+          "port_connectors": 1,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 0,
+          "warehouse_kw": 50,
+          "port_connectors": 0,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 0,
+          "port_connectors": 2,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 30,
+          "warehouse_kw": 20,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            17662.504578004027,
+            17662.718190424945
+          ],
+          "relaxed_bill": [
+            17660.930710430035,
+            17660.930710430035
+          ]
+        },
+        {
+          "port_kw": 20,
+          "warehouse_kw": 30,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            18420.683645327776,
+            18421.048265575577
+          ],
+          "relaxed_bill": [
+            18420.46906399794,
+            18420.469063997945
+          ]
+        },
+        {
+          "port_kw": 40,
+          "warehouse_kw": 20,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            17641.58344855511,
+            17641.78728173241
+          ],
+          "relaxed_bill": [
+            17640.558985416945,
+            17640.558985416952
+          ]
+        },
+        {
+          "port_kw": 30,
+          "warehouse_kw": 30,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            18330.275839005655,
+            18330.58397355167
+          ],
+          "relaxed_bill": [
+            18328.859309927288,
+            18328.859309927288
+          ]
+        },
+        {
+          "port_kw": 20,
+          "warehouse_kw": 40,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            18972.001345124438,
+            18972.251954215204
+          ],
+          "relaxed_bill": [
+            18970.498721376767,
+            18970.498721376774
+          ]
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 20,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            20177.099097389088,
+            20177.415644564047
+          ],
+          "relaxed_bill": [
+            20175.924791547517,
+            20175.924791547517
+          ]
+        },
+        {
+          "port_kw": 40,
+          "warehouse_kw": 30,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            18316.525890099296,
+            18316.77965536664
+          ],
+          "relaxed_bill": [
+            18315.4716916335,
+            18315.471691633502
+          ]
+        },
+        {
+          "port_kw": 30,
+          "warehouse_kw": 40,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            18858.65590750226,
+            18858.92902080661
+          ],
+          "relaxed_bill": [
+            18857.184614936123,
+            18857.184614936123
+          ]
+        },
+        {
+          "port_kw": 20,
+          "warehouse_kw": 50,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            21828.221295877625,
+            21828.477954671587
+          ],
+          "relaxed_bill": [
+            21828.341607470666,
+            21828.34160747067
+          ]
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 20,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            23900.194774539435,
+            23900.287411621655
+          ],
+          "relaxed_bill": [
+            23900.194774538417,
+            23900.194774538417
+          ]
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 30,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            20853.81994903037,
+            20854.142368875935
+          ],
+          "relaxed_bill": [
+            20852.61990911414,
+            20852.619909114143
+          ]
+        },
+        {
+          "port_kw": 40,
+          "warehouse_kw": 40,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            18848.736088420872,
+            18848.98049479605
+          ],
+          "relaxed_bill": [
+            18847.749287025043,
+            18847.74928702505
+          ]
+        },
+        {
+          "port_kw": 30,
+          "warehouse_kw": 50,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            21687.804295372225,
+            21688.105112007965
+          ],
+          "relaxed_bill": [
+            21686.34667055863,
+            21686.34667055863
+          ]
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 30,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            24576.88989210606,
+            24576.989198087995
+          ],
+          "relaxed_bill": [
+            24576.889892105042,
+            24576.889892105042
+          ]
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 40,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            21387.993465782536,
+            21388.37317513622
+          ],
+          "relaxed_bill": [
+            21387.031990102725,
+            21387.031990102725
+          ]
+        },
+        {
+          "port_kw": 40,
+          "warehouse_kw": 50,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            21681.219473915913,
+            21681.454409314945
+          ],
+          "relaxed_bill": [
+            21679.98633166823,
+            21679.98633166824
+          ]
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 40,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            25111.30197309459,
+            25111.363240493312
+          ],
+          "relaxed_bill": [
+            25111.301973093625,
+            25111.301973093625
+          ]
+        },
+        {
+          "port_kw": 100,
+          "warehouse_kw": 0,
+          "port_connectors": 2,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 50,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            24221.866626525927,
+            24222.180922002
+          ],
+          "relaxed_bill": [
+            24220.844210285162,
+            24220.844210285162
+          ]
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 50,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            27945.11419327608,
+            27945.175639349534
+          ],
+          "relaxed_bill": [
+            27945.114193276066,
+            27945.114193276066
+          ]
+        },
+        {
+          "port_kw": 100,
+          "warehouse_kw": 20,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            25291.564685189296,
+            25291.716718766183
+          ],
+          "relaxed_bill": [
+            25291.078508264356,
+            25291.078508264356
+          ]
+        },
+        {
+          "port_kw": 100,
+          "warehouse_kw": 30,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            25969.875201873125,
+            25970.028302277366
+          ],
+          "relaxed_bill": [
+            25969.395781395357,
+            25969.395781395357
+          ]
+        },
+        {
+          "port_kw": 100,
+          "warehouse_kw": 40,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            26505.600461559792,
+            26505.670314215633
+          ],
+          "relaxed_bill": [
+            26505.06901603858,
+            26505.06901603858
+          ]
+        },
+        {
+          "port_kw": 100,
+          "warehouse_kw": 50,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            29340.541709365745,
+            29340.61623302434
+          ],
+          "relaxed_bill": [
+            29340.014934845785,
+            29340.014934845785
+          ]
+        }
+      ]
+    },
+    "6-10": {
+      "exact_feasible": 22,
+      "relaxed_feasible": 22,
+      "added": [],
+      "exact_choices": [
+        {
+          "port_kw": 30,
+          "warehouse_kw": 20,
+          "port_connectors": 1
+        }
+      ],
+      "relaxed_choices": [
+        {
+          "port_kw": 30,
+          "warehouse_kw": 20,
+          "port_connectors": 1
+        }
+      ],
+      "same": true,
+      "exact_annual_eur": [
+        11859.57484023133,
+        11859.645423154292
+      ],
+      "relaxed_annual_eur": [
+        11859.412425132647,
+        11859.412425132647
+      ],
+      "exact_minus_relaxed_eur": [
+        0.16241509868268622,
+        0.23299802164547145
+      ],
+      "exact_minus_relaxed_pct": [
+        0.0013694850015344429,
+        0.0019646289018959706
+      ],
+      "exact_service_of_selections": [
+        {
+          "port_kw": 30,
+          "warehouse_kw": 20,
+          "port_connectors": 1,
+          "selection": "feasible",
+          "evaluation": "未守住"
+        }
+      ],
+      "designs": [
+        {
+          "port_kw": 0,
+          "warehouse_kw": 0,
+          "port_connectors": 0,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 20,
+          "warehouse_kw": 0,
+          "port_connectors": 1,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 0,
+          "warehouse_kw": 20,
+          "port_connectors": 0,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 30,
+          "warehouse_kw": 0,
+          "port_connectors": 1,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 0,
+          "warehouse_kw": 30,
+          "port_connectors": 0,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 40,
+          "warehouse_kw": 0,
+          "port_connectors": 1,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 0,
+          "warehouse_kw": 40,
+          "port_connectors": 0,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 20,
+          "warehouse_kw": 20,
+          "port_connectors": 1,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 0,
+          "port_connectors": 1,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 0,
+          "warehouse_kw": 50,
+          "port_connectors": 0,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 0,
+          "port_connectors": 2,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 30,
+          "warehouse_kw": 20,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            11859.57484023133,
+            11859.645423154292
+          ],
+          "relaxed_bill": [
+            11859.412425132647,
+            11859.412425132647
+          ]
+        },
+        {
+          "port_kw": 20,
+          "warehouse_kw": 30,
+          "port_connectors": 1,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 40,
+          "warehouse_kw": 20,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            12146.298485827729,
+            12146.411112720836
+          ],
+          "relaxed_bill": [
+            12145.44149176161,
+            12145.441491761612
+          ]
+        },
+        {
+          "port_kw": 30,
+          "warehouse_kw": 30,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            12524.253395903941,
+            12524.318463340722
+          ],
+          "relaxed_bill": [
+            12524.090980804656,
+            12524.090980804656
+          ]
+        },
+        {
+          "port_kw": 20,
+          "warehouse_kw": 40,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            12885.803382421924,
+            12885.933474027053
+          ],
+          "relaxed_bill": [
+            12885.369461316692,
+            12885.369461316694
+          ]
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 20,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            14848.919138838688,
+            14849.007719471896
+          ],
+          "relaxed_bill": [
+            14847.37692078875,
+            14847.376920788753
+          ]
+        },
+        {
+          "port_kw": 40,
+          "warehouse_kw": 30,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            12814.198417556843,
+            12814.385712369309
+          ],
+          "relaxed_bill": [
+            12813.399314638025,
+            12813.399314638027
+          ]
+        },
+        {
+          "port_kw": 30,
+          "warehouse_kw": 40,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            13048.247552676668,
+            13048.345260152599
+          ],
+          "relaxed_bill": [
+            13048.05016968583,
+            13048.05016968583
+          ]
+        },
+        {
+          "port_kw": 20,
+          "warehouse_kw": 50,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            15703.968062404332,
+            15704.125393357408
+          ],
+          "relaxed_bill": [
+            15703.562408723576,
+            15703.562408723577
+          ]
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 20,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            18571.786763594588,
+            18571.786763594588
+          ],
+          "relaxed_bill": [
+            18571.786763594588,
+            18571.786763594588
+          ]
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 30,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            15517.691404565696,
+            15517.79569817734
+          ],
+          "relaxed_bill": [
+            15516.168605652329,
+            15516.168605652329
+          ]
+        },
+        {
+          "port_kw": 40,
+          "warehouse_kw": 40,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            13341.24060771355,
+            13341.370878930455
+          ],
+          "relaxed_bill": [
+            13340.404453897549,
+            13340.404453897549
+          ]
+        },
+        {
+          "port_kw": 30,
+          "warehouse_kw": 50,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            15876.058292230106,
+            15876.14015701681
+          ],
+          "relaxed_bill": [
+            15875.860909239294,
+            15875.860909239296
+          ]
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 30,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            19240.578448458164,
+            19240.578448458164
+          ],
+          "relaxed_bill": [
+            19240.578448458164,
+            19240.578448458164
+          ]
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 40,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            16045.116893022914,
+            16045.170278221995
+          ],
+          "relaxed_bill": [
+            16043.536895971434,
+            16043.536895971436
+          ]
+        },
+        {
+          "port_kw": 40,
+          "warehouse_kw": 50,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            16171.66890324651,
+            16171.825589352771
+          ],
+          "relaxed_bill": [
+            16170.86980032764,
+            16170.869800327642
+          ]
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 40,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            19767.946738777267,
+            19767.946738777267
+          ],
+          "relaxed_bill": [
+            19767.946738777267,
+            19767.946738777267
+          ]
+        },
+        {
+          "port_kw": 100,
+          "warehouse_kw": 0,
+          "port_connectors": 2,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 50,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            18875.925457564023,
+            18876.023903655874
+          ],
+          "relaxed_bill": [
+            18874.390521405323,
+            18874.390521405323
+          ]
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 50,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            22598.80036421116,
+            22598.80036421116
+          ],
+          "relaxed_bill": [
+            22598.80036421116,
+            22598.800364211165
+          ]
+        },
+        {
+          "port_kw": 100,
+          "warehouse_kw": 20,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            20299.553479923357,
+            20299.610938259786
+          ],
+          "relaxed_bill": [
+            20299.55095538142,
+            20299.55095538142
+          ]
+        },
+        {
+          "port_kw": 100,
+          "warehouse_kw": 30,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            20968.588028930753,
+            20968.59977392537
+          ],
+          "relaxed_bill": [
+            20968.585504388782,
+            20968.585504388786
+          ]
+        },
+        {
+          "port_kw": 100,
+          "warehouse_kw": 40,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            21496.21092838861,
+            21496.210928388613
+          ],
+          "relaxed_bill": [
+            21496.196658851673,
+            21496.196658851673
+          ]
+        },
+        {
+          "port_kw": 100,
+          "warehouse_kw": 50,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            24327.30741796594,
+            24327.307417965945
+          ],
+          "relaxed_bill": [
+            24327.29314842936,
+            24327.29314842936
+          ]
+        }
+      ]
+    },
+    "11-15": {
+      "exact_feasible": 20,
+      "relaxed_feasible": 20,
+      "added": [],
+      "exact_choices": [
+        {
+          "port_kw": 40,
+          "warehouse_kw": 20,
+          "port_connectors": 1
+        }
+      ],
+      "relaxed_choices": [
+        {
+          "port_kw": 40,
+          "warehouse_kw": 20,
+          "port_connectors": 1
+        }
+      ],
+      "same": true,
+      "exact_annual_eur": [
+        25790.483331804615,
+        25790.60944386453
+      ],
+      "relaxed_annual_eur": [
+        25787.226384442023,
+        25787.226384442023
+      ],
+      "exact_minus_relaxed_eur": [
+        3.2569473625917453,
+        3.3830594225073582
+      ],
+      "exact_minus_relaxed_pct": [
+        0.012628485169086101,
+        0.013117407829665861
+      ],
+      "exact_service_of_selections": [
+        {
+          "port_kw": 40,
+          "warehouse_kw": 20,
+          "port_connectors": 1,
+          "selection": "feasible",
+          "evaluation": "未守住"
+        }
+      ],
+      "designs": [
+        {
+          "port_kw": 0,
+          "warehouse_kw": 0,
+          "port_connectors": 0,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 20,
+          "warehouse_kw": 0,
+          "port_connectors": 1,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 0,
+          "warehouse_kw": 20,
+          "port_connectors": 0,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 30,
+          "warehouse_kw": 0,
+          "port_connectors": 1,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 0,
+          "warehouse_kw": 30,
+          "port_connectors": 0,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 40,
+          "warehouse_kw": 0,
+          "port_connectors": 1,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 0,
+          "warehouse_kw": 40,
+          "port_connectors": 0,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 20,
+          "warehouse_kw": 20,
+          "port_connectors": 1,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 0,
+          "port_connectors": 1,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 0,
+          "warehouse_kw": 50,
+          "port_connectors": 0,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 0,
+          "port_connectors": 2,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 30,
+          "warehouse_kw": 20,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            26113.032557571016,
+            26113.214529421366
+          ],
+          "relaxed_bill": [
+            26112.17748528435,
+            26112.177485284352
+          ]
+        },
+        {
+          "port_kw": 20,
+          "warehouse_kw": 30,
+          "port_connectors": 1,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 40,
+          "warehouse_kw": 20,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            25790.483331804615,
+            25790.60944386453
+          ],
+          "relaxed_bill": [
+            25787.226384442023,
+            25787.226384442023
+          ]
+        },
+        {
+          "port_kw": 30,
+          "warehouse_kw": 30,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            26784.805172935132,
+            26785.04877351615
+          ],
+          "relaxed_bill": [
+            26783.53494560666,
+            26783.53494560667
+          ]
+        },
+        {
+          "port_kw": 20,
+          "warehouse_kw": 40,
+          "port_connectors": 1,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 20,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            27897.90421723673,
+            27898.424601410537
+          ],
+          "relaxed_bill": [
+            27897.508601828595,
+            27897.508601828595
+          ]
+        },
+        {
+          "port_kw": 40,
+          "warehouse_kw": 30,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            26392.106342894418,
+            26392.268298906078
+          ],
+          "relaxed_bill": [
+            26389.062397141242,
+            26389.062397141242
+          ]
+        },
+        {
+          "port_kw": 30,
+          "warehouse_kw": 40,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            27330.40519745991,
+            27330.675019953997
+          ],
+          "relaxed_bill": [
+            27332.840057326,
+            27332.840057326004
+          ]
+        },
+        {
+          "port_kw": 20,
+          "warehouse_kw": 50,
+          "port_connectors": 1,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 20,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            31619.493366034134,
+            31619.536581331995
+          ],
+          "relaxed_bill": [
+            31619.49336603393,
+            31619.493366033934
+          ]
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 30,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            28534.984462499342,
+            28535.18252982456
+          ],
+          "relaxed_bill": [
+            28534.66277920901,
+            28534.662779209015
+          ]
+        },
+        {
+          "port_kw": 40,
+          "warehouse_kw": 40,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            26864.63440419876,
+            26864.80663530789
+          ],
+          "relaxed_bill": [
+            26861.281591890456,
+            26861.28159189046
+          ]
+        },
+        {
+          "port_kw": 30,
+          "warehouse_kw": 50,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            30162.553340675433,
+            30162.75827133047
+          ],
+          "relaxed_bill": [
+            30164.172689852072,
+            30164.172689852076
+          ]
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 30,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            32256.64754341467,
+            32256.647543414674
+          ],
+          "relaxed_bill": [
+            32256.647543414343,
+            32256.64754341435
+          ]
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 40,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            29038.05960062458,
+            29038.195364068386
+          ],
+          "relaxed_bill": [
+            29037.537422961064,
+            29037.537422961068
+          ]
+        },
+        {
+          "port_kw": 40,
+          "warehouse_kw": 50,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            29647.118296568537,
+            29647.297678899227
+          ],
+          "relaxed_bill": [
+            29644.070608201306,
+            29644.070608201306
+          ]
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 40,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            32760.12943246159,
+            32760.167138512927
+          ],
+          "relaxed_bill": [
+            32760.12943246159,
+            32760.129432461592
+          ]
+        },
+        {
+          "port_kw": 100,
+          "warehouse_kw": 0,
+          "port_connectors": 2,
+          "exact": "infeasible",
+          "relaxed": "infeasible",
+          "exact_bill": null,
+          "relaxed_bill": null
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 50,
+          "port_connectors": 1,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            31846.01490154671,
+            31846.269387305132
+          ],
+          "relaxed_bill": [
+            31845.44921299015,
+            31845.449212990152
+          ]
+        },
+        {
+          "port_kw": 50,
+          "warehouse_kw": 50,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            35568.17577241555,
+            35568.18946046517
+          ],
+          "relaxed_bill": [
+            35568.16067746404,
+            35568.160677464046
+          ]
+        },
+        {
+          "port_kw": 100,
+          "warehouse_kw": 20,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            32454.17951989037,
+            32454.245717409034
+          ],
+          "relaxed_bill": [
+            32453.75102835132,
+            32453.75102835132
+          ]
+        },
+        {
+          "port_kw": 100,
+          "warehouse_kw": 30,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            33100.28107214731,
+            33100.32917203582
+          ],
+          "relaxed_bill": [
+            33099.85258060823,
+            33099.85258060824
+          ]
+        },
+        {
+          "port_kw": 100,
+          "warehouse_kw": 40,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            33613.76220396535,
+            33613.81824590491
+          ],
+          "relaxed_bill": [
+            33613.34165447716,
+            33613.34165447717
+          ]
+        },
+        {
+          "port_kw": 100,
+          "warehouse_kw": 50,
+          "port_connectors": 2,
+          "exact": "feasible",
+          "relaxed": "feasible",
+          "exact_bill": [
+            36430.07672658289,
+            36430.172370285916
+          ],
+          "relaxed_bill": [
+            36429.64823504382,
+            36429.64823504382
+          ]
+        }
+      ]
+    }
+  }
+}

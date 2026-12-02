@@ -1,5 +1,6 @@
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
+import json
 
 import pytest
 
@@ -49,6 +50,35 @@ def test_zero_draw_even_when_a_charger_is_installed():
     assert result["audit"]["purchase_eur"] == pytest.approx(2)
     assert solve(p, Design(0, 0, 0))["stats"]["completed_bounds"] == [0, 0]
     assert solve(p, Design(0, 0, 50), fixed=p.keys)["audit"]["site_grid_kwh"]["PORT"] == 0
+
+
+@pytest.mark.parametrize("price", [0., 200.])
+def test_fractional_reservations_share_one_quarter(price):
+    template = two_sites(4.5)
+    day, = deepcopy(template.days)
+    truck, = day["vehicles"]
+    day["vehicles"].append(dict(deepcopy(truck), vehicle_id="b"))
+    period = eb.Period([day], {day["date"]: [price] * 24})
+    design = Design(1, 40, 0)
+    assert solve(period, design, fixed=period.keys)["stats"]["status_code"] == 2
+    result = solve(period, design, fixed=period.keys, connector_relaxation=True)
+    assert result["stats"]["status_code"] == 0
+    assert result["audit"]["site_quarter_peak_kw"]["PORT"] == pytest.approx(40.)
+    assert result["audit"]["purchase_eur"] == pytest.approx(10 * price / 1000)
+    assert solve(period, Design(1, 30, 0), fixed=period.keys,
+                 connector_relaxation=True)["stats"]["status_code"] == 2
+
+
+def test_explicit_exact_mode_preserves_serialized_result(monkeypatch):
+    from um_charging import site_sizing
+
+    monkeypatch.setattr(site_sizing, "perf_counter", lambda: 10.)
+    period = two_sites()
+    design = Design(1, 50, 30)
+    options = dict(fixed=period.keys, exact_energy=True)
+    default = solve(period, design, **options)
+    explicit = solve(period, design, connector_relaxation=False, **options)
+    assert json.dumps(default).encode() == json.dumps(explicit).encode()
 
 
 def test_meter_cap_is_a_quarter_average_at_both_changeover_delays():

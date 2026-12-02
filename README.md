@@ -75,6 +75,7 @@
 | 两次留出检验 | [第一折留出](studies/fleet-service/holdout_test.md) · [第二折留出](studies/fleet-service/second_holdout.md) | 固定设施的两次按时间顺序留出检验、机理诊断与预登记封存核验 |
 | 外部检验 | [外部检验](studies/fleet-service/external_test.md) · [机器可读结果](studies/fleet-service/external_test.json) | 6–18 号车封存后按预登记流程检验一次：两个可评子车队都未守住，一个不可评 |
 | 跨承运人检验 | [封存结果](studies/fleet-service/cross_carrier_test.md) · [预登记文件](studies/fleet-service/preregistration/cross_carrier/README.md) | 逐家和逐组计数，另列已接触承运人 |
+| 接口占用放松 | [中英对照报告](studies/fleet-service/connector_relaxation.md) · [逐设施结果](studies/fleet-service/connector_relaxation.json) | 比较接口分时共用对可行设施、选型和年费的影响 |
 | 服务模型与事后评估 | [完整模型](studies/fleet-service/MODEL.md) · [可靠性](studies/fleet-service/reliability_check.md) · [途中补电](studies/fleet-service/recourse_requirement.md) | 汇总和图的生成脚本保存在离线归档。公开 JSON 可核对表中数字。 |
 | 缺口机理与敏感性 | [段末电量约定](studies/fleet-service/boundary_sensitivity.md) · [归档数字摘要](studies/fleet-service/m11_summary.json) | 1–5 号车的缺口机理、段末约定、四条定容规则、缺口罚金、断点、耗电与价格敏感性 |
 | 模型与独立论文复算 | [数学模型](docs/model/FORMULATION.md) · [米兰城市配送论文复算](studies/fresia-2025/) | MILP 完整约束公式及独立于 UM 车队的 Fresia 缩例复算 |

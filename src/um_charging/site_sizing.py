@@ -89,7 +89,7 @@ def _levels_with_preference(period, spec, fixed, prefer):
     return model, levels, active, weight
 
 
-def _zero_delay_matrix(period, hardware, spec, limits, fixed, prefer):
+def _zero_delay_matrix(period, hardware, spec, limits, fixed, prefer, *, connector_relaxation=False):
     """Original ungrouped zero-delay model, retained for equivalence checks."""
     physical = fixed is None
     model, levels, active, weight = _levels_with_preference(period, spec, fixed, prefer)
@@ -106,7 +106,7 @@ def _zero_delay_matrix(period, hardware, spec, limits, fixed, prefer):
             reservations = {}
             for truck in vehicles:
                 if len(vehicles) > plugs or any(truck in others for s, others in trucks.items() if s != site):
-                    reserve = model.var(0, 1, integer=True)
+                    reserve = model.var(0, 1, integer=not connector_relaxation)
                     reservations[truck] = reserve
                     across[truck].append((reserve, 1.))
             if len(vehicles) > plugs:
@@ -249,8 +249,30 @@ def meter_replay(period, hardware, spec, caps, result, *, physical=False, delay=
     return dict(**audit, site_grid_kwh=kwh, site_quarter_peak_kw=peaks, used_plugs=max_plugs)
 
 
+def _fractional_audit(period, model, constraint, decisions, native):
+    """Check the weekly primal witness and meter each interval at native prices."""
+    x = native.x
+    activity = constraint @ x
+    for values, low, high in ((x, model.lower, model.upper), (activity, model.lb, model.ub)):
+        if (not np.all(np.isfinite(values)) or np.any(values < np.asarray(low) - EPS)
+                or np.any(values > np.asarray(high) + EPS)):
+            raise ValueError("Invalid fractional reservation witness")
+    quarters = defaultdict(float)
+    daily = defaultdict(float)
+    for d, _, site, q, left, _, col in decisions:
+        quarters[site, q] += x[col]
+        daily[d] += x[col] * period.prices[d][int(left // 60)] / 1000
+    purchase = math.fsum(daily.values())
+    close(purchase, native.fun, "weekly purchase")
+    return dict(purchase_eur=purchase, daily_eur=dict(daily),
+                site_grid_kwh={s: math.fsum(v for (site, _), v in quarters.items() if site == s)
+                               for s in SITES},
+                site_quarter_peak_kw={s: 4 * max((v for (site, _), v in quarters.items() if site == s),
+                                                 default=0.) for s in SITES})
+
+
 def solve(period, design, *, caps=None, fixed=None, prefer=(), spec=eb.DEFAULT_SPEC,
-          deadline=math.inf, exact_energy=False, grouped=True):
+          deadline=math.inf, exact_energy=False, grouped=True, connector_relaxation=False):
     """Certify maximum service or minimize wholesale cost on a fixed duty set."""
     began = perf_counter()
     caps = design.caps if caps is None else caps
@@ -258,9 +280,13 @@ def solve(period, design, *, caps=None, fixed=None, prefer=(), spec=eb.DEFAULT_S
         raise ValueError("A quarter cap must be between zero and the installed kW")
     hardware = design.hardware()
     physical = fixed is None
-    build = _grouped_zero_delay_matrix if grouped else _zero_delay_matrix
-    model, levels, decisions, weight = build(
-        period, hardware, spec, dict(zip(SITES, caps, strict=True)), fixed, set(prefer))
+    if connector_relaxation and physical:
+        raise ValueError("Connector relaxation requires a fixed duty set")
+    args = period, hardware, spec, dict(zip(SITES, caps, strict=True)), fixed, set(prefer)
+    if grouped and not connector_relaxation:
+        model, levels, decisions, weight = _grouped_zero_delay_matrix(*args)
+    else:
+        model, levels, decisions, weight = _zero_delay_matrix(*args, connector_relaxation=connector_relaxation)
     constraint = coo_matrix((model.data, (model.row, model.col)),
                             shape=(len(model.lb), len(model.cost))).tocsr()
     relative = 0. if physical or exact_energy else fc.RELATIVE_COST_GAP
@@ -277,6 +303,11 @@ def solve(period, design, *, caps=None, fixed=None, prefer=(), spec=eb.DEFAULT_S
                                    "mip_feasibility_tolerance": 1e-9, "primal_feasibility_tolerance": 1e-9})
     stats = fc._solve_stats(native, False, len(period.keys), perf_counter() - began, relative, absolute)
     result = dict(stats=stats, schedule=[], states=[], audit=None)
+    if connector_relaxation:
+        if native.status == 0 and native.x is not None:
+            result["audit"] = _fractional_audit(period, model, constraint, decisions, native)
+            result["fractional_primal"] = native.x.tolist()
+        return result
     if native.x is not None:
         assigned = defaultdict(dict)
         pieces = (_expand_grouped(period, decisions, native.x) if grouped else
