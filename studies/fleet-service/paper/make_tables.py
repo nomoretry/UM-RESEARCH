@@ -117,7 +117,7 @@ def generate(output):
         lines.extend([r"\bottomrule", r"\end{tabular}}%",
                       r"\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox0}\else\usebox0\fi",
                       r"\par\smallskip\footnotesize " + NOTES[name], r"\end{minipage}"])
-        (output / (name + ".tex")).write_text("\n".join(lines) + "\n", encoding="utf-8")
+        (output / (name + ".tex")).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

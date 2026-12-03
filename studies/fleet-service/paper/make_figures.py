@@ -253,19 +253,34 @@ def specification_grid(report):
     return fig
 
 
-def generate(output):
+def figure_inputs():
+    """Return the public data used by each figure in publication order."""
+    report = load("external_test.json")
+    cohorts = load("external_designs.json")["cohorts"]
+    return {
+        "figure1_timeline": (design_timeline, (report,)),
+        "figure2_cost_service": (cost_outcomes, (cohorts, report)),
+        "figure3_feasible": (feasible_counts, (cohorts, report)),
+        "figure4_energy": (energy_segments, (load("external_segments.json"),)),
+        "figure5_ratings": (segment_ratings, (cohorts,)),
+        "figure6_specifications": (specification_grid, (load("spec_check.json"),)),
+    }
+
+
+def generate(output, verify=None):
     output.mkdir(parents=True, exist_ok=True)
-    report, cohorts = load("external_test.json"), load("external_designs.json")["cohorts"]
-    segments = load("external_segments.json")
-    with plt.rc_context(STYLE):
-        figures = [("figure1_timeline", design_timeline(report)), ("figure2_cost_service", cost_outcomes(cohorts, report)),
-                   ("figure3_feasible", feasible_counts(cohorts, report)), ("figure4_energy", energy_segments(segments)),
-                   ("figure5_ratings", segment_ratings(cohorts)),
-                   ("figure6_specifications", specification_grid(load("spec_check.json")))]
-        for name, fig in figures:
-            fig.savefig(output / (name + ".pdf"), metadata={"CreationDate": None, "ModDate": None})
-            fig.savefig(output / (name + ".png"), dpi=300)
-            plt.close(fig)
+    with plt.rc_context():
+        plt.rcdefaults()
+        plt.rcParams.update(STYLE)
+        for name, (draw, inputs) in figure_inputs().items():
+            fig = draw(*inputs)
+            try:
+                if verify is not None:
+                    verify(name, fig, *inputs)
+                fig.savefig(output / (name + ".pdf"), metadata={"CreationDate": None, "ModDate": None})
+                fig.savefig(output / (name + ".png"), dpi=300)
+            finally:
+                plt.close(fig)
 
 
 if __name__ == "__main__":
