@@ -82,6 +82,8 @@
 
 ### 6. Windows 快速复算
 
+在仓库根目录运行 `python studies/fleet-service/paper/reproduce.py`，即可从公开结果生成论文表 1–5 和图 1–6。绘图前安装可选依赖（`python -m pip install -r studies/fleet-service/paper/requirements.txt`）。预期摘要为 `Verified 10 table files and 6 figures.`，下一行是临时输出目录。[图表与数字出处](studies/fleet-service/paper/README.md)
+
 从本研究版本的仓库根目录（含 `requirements-milp.txt`）运行。使用独立 Python 3.12 环境，首次在该环境运行 `python -m pip install -r requirements-milp.txt`。计算使用 SciPy 自带的 HiGHS。本节的输入已随仓库提供；外部检验的逐车任务不在仓库内。
 
 ```powershell
@@ -173,6 +175,8 @@ Freezing the German fleet’s grid connections (100 kW port, 75 kW warehouse) an
 | Model and Milan replication | [Mathematical model](docs/model/FORMULATION.md) · [Separate Milan paper replication](studies/fresia-2025/) | Full MILP formulation and a separate reduced replication of Fresia et al. |
 
 ### 6. Reproduce in Windows PowerShell
+
+From the repository root, run `python studies/fleet-service/paper/reproduce.py` to generate paper Tables 1–5 and Figures 1–6 from the public results. Install the optional plotting dependencies first (`python -m pip install -r studies/fleet-service/paper/requirements.txt`). Expect `Verified 10 table files and 6 figures.` followed by the temporary output directory. [Figures, tables and source register](studies/fleet-service/paper/README.md)
 
 Start in the research repository root, alongside `requirements-milp.txt`. Use a Python 3.12 environment with the pinned dependencies (`python -m pip install -r requirements-milp.txt` once). SciPy supplies HiGHS. The inputs for this section are included; the vehicle-level duties of the external test are not in the repository.
 
