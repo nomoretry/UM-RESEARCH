@@ -1,4 +1,5 @@
 """Verify the publication entry point against committed bytes and public series."""
+import csv
 from pathlib import Path
 import subprocess
 import sys
@@ -32,3 +33,28 @@ def test_plot_series_and_dimensions(tmp_path):
     for ext in (".pdf", ".png"):
         generated = {p.name for p in tmp_path.glob("*" + ext)}
         assert generated == {p.name for p in PAPER.glob("figure*" + ext)} and len(generated) == 6
+
+
+def test_source_register():
+    result = subprocess.run([sys.executable, "-B", str(PAPER / "check_sources.py")],
+                            cwd=ROOT, capture_output=True, check=True)
+    assert b"source entries." in result.stdout
+
+
+@pytest.mark.parametrize("suffix", [".json", ".md"])
+def test_source_mismatch_identifies_row(tmp_path, monkeypatch, suffix):
+    monkeypatch.syspath_prepend(str(PAPER))
+    from check_sources import verify_sources
+
+    with (PAPER / "sources.csv").open(encoding="utf-8", newline="") as source:
+        reader = csv.DictReader(source)
+        fields = reader.fieldnames
+        row = next(r for r in reader if r["source"].endswith(suffix))
+    row["value"] = "987654321"
+    register = tmp_path / "sources.csv"
+    with register.open("w", encoding="utf-8", newline="") as output:
+        writer = csv.DictWriter(output, fields)
+        writer.writeheader()
+        writer.writerow(row)
+    with pytest.raises(ValueError, match=r"sources\.csv row 2"):
+        verify_sources(register)
