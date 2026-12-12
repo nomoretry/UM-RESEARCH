@@ -48,7 +48,7 @@ python -m venv .venv
 python -m pip install -r requirements-milp.txt
 ```
 
-Python 3.12 is required. The solver is HiGHS as shipped with SciPy; no commercial solver is needed. Plotting additionally needs `studies/fleet-service/paper/requirements.txt` (matplotlib) and the Arial font or one with the same widths (Liberation Sans, Arimo or Helvetica).
+Python 3.12 is required. The solver is HiGHS as shipped with SciPy; no commercial solver is needed. Plotting additionally needs `studies/fleet-service/paper/requirements.txt` (matplotlib) and the Arial font or one with the same widths (Liberation Sans, Arimo or Helvetica); the substitute fonts have not been tested.
 
 ## Reproduce the paper tables and figures
 
