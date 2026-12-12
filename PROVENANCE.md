@@ -7,7 +7,7 @@ The reports, result files and preregistration files in this repository quote git
 1. Commits of public upstream repositories, for example the TUMFTM export at `2763d5aa04365958b54ec014c8b4cf47ea1a75fd`. These can be looked up in the upstream repositories.
 2. Commits of this project's original development repository, for example the frozen execution code of a test. The original repository is kept as an archive and is not public. This repository was created afresh from its final state, so these commits cannot be looked up here.
 
-The files that quote such identifiers are unchanged: the preregistration files are kept byte for byte, and the published reports are checked against their result files by the tests.
+The quoted identifiers are left as they were. The preregistration files are kept byte for byte. In a few reports and notes (`studies/fleet-service/holdout_test.md`, `studies/fleet-service/second_holdout.md`, `studies/fleet-service/changeover.md`, `docs/model/FORMULATION.md`, `docs/model/IMPLEMENTATION_MAP.md`, `results/boundary_20261110/README.md` and `results/fixed_facility_20261104/README.md`), internal run labels, private archive paths and links to files not included here were removed; no number or conclusion was changed.
 
 What can be verified from this repository alone:
 
