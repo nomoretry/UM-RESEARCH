@@ -1,0 +1,10 @@
+# Pinned price snapshots use the same bytes on Windows and Linux.
+studies/day-ahead/january_2025_prices.csv text eol=lf
+studies/day-ahead/fleet_week_prices.csv text eol=lf
+studies/day-ahead/native_2021_holdout_prices.csv text eol=lf
+studies/day-ahead/native_2022_second_holdout_prices.csv text eol=lf
+studies/day-ahead/fleet_market.json text eol=lf
+
+# Keep the verified capital snapshot byte-identical to the formal-run input.
+studies/day-ahead/connection_cost.json -text
+studies/fleet-service/preregistration/** -text
