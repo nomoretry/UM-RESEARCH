@@ -123,6 +123,6 @@ Please cite the software using [CITATION.cff](CITATION.cff). The accompanying pa
 | Code and documentation written for this project | MIT, see [LICENSE](LICENSE) |
 | Duty files derived from DT-CARGO in `studies/fleet-service/` | ODbL 1.0 (share-alike), individual contents DbCL 1.0, see [DATA.md](studies/fleet-service/DATA.md) |
 | Day-ahead price files in `studies/day-ahead/` | data of Bundesnetzagentur \| SMARD.de, see [THIRD_PARTY.md](THIRD_PARTY.md) |
-| Third-party licence texts and code-derived style settings | see [THIRD_PARTY.md](THIRD_PARTY.md) |
+| Third-party licence texts | see [THIRD_PARTY.md](THIRD_PARTY.md) |
 
 The MIT licence does not extend to the third-party data.
