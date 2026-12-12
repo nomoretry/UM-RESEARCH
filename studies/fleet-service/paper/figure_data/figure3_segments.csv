@@ -1,0 +1,5 @@
+segment,cohort,dates,selected,baseline,binding,upper_kwh,deficit_kwh,end_h
+S1,1-5,2022-01-19,p1-40-w20,p1-50-w50,terminal,103.76,46.24,17.188
+S2,6-10,2022-01-03 to 2022-01-04,p1-30-w20,p1-50-w50,terminal,126.32,23.68,41.165
+S3,6-10,2022-01-31,p1-30-w20,p1-50-w50,reserve,29.3,0.7,24.0
+S4,11-15,2022-01-14,p1-40-w20,p1-50-w50,terminal,124.05,25.95,14.824

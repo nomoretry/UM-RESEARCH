@@ -1,0 +1,43 @@
+UM M13 cross-carrier sealed test: preregistration package manifest (SHA-256)
+created_utc: 2026-11-30T13:37:27.314061+00:00
+package: runs/20261130_m13_freeze
+offline_records_head: 57ea85f50aa0ec65b7fb2d7dfea287d0c5f649f9
+execution code P: 0544817e73e49fc7aa68d7a611bce7a80176c91a
+execution commit F: da33bbd8886c17da7e5aa77eab64255059bfe85d (differs from P only in the FROZEN_SHA256 line, which holds the digest of PREREG_M13.md)
+public fleet 3 vehicle count fixed in the registration: 12
+solver child peak bytes fixed in the appendix: 203288576
+sealed carriers (every freight forwarder other than 1): not opened; none of their records was read when this manifest was made
+the single formal run is binding: a request that ends at the wall-clock limit is not solved again and no certificate is replaced
+
+5f42a1d3cb96128b726500b5785cec657c8b6844d088e866c6a438d40e2e2fec  runs/20261130_m13_freeze/PREREG_M13.md
+f831ccad1e623616677ad24163279dc5cab8cc2bd3d4d0e315bf4a11132f484b  runs/20261130_m13_freeze/EXECUTION_PLAN_M13.md
+4b16f70bf36377a9a8fe0daef60ef8bf316e527826118f87fa64872394c3ad7f  runs/20261130_m13_freeze/APPENDIX_RULES_M13.md
+9093eea226d002cdc3757e89e90a84281acb4db9eac8e6af4f1e72d43f538904  runs/20261130_m13_freeze/final_rehearsal.json
+fd687aa2211b43537ccaa2cf8c961857ec0e6c8b1c8455c6272153352bdf0acf  runs/20261130_m13_freeze/REPORT_zh.md
+dfa04c96e084079eed8379752711f001d81445f4d63a02fdcc31d7f7db1ab68d  runs/20261130_m13_freeze/FREEZE_CHECK.txt
+7b2b0882259ef8702777e97205c31e631d04cddde49080ea8c6ff088d036a936  runs/20261130_m13_freeze/stage_one_F/source_rehearsal.json
+83f10a90cdd489888f7a22bbebc52bbd858d2e2b9487aa9e29b0f74d70d8f8f0  runs/20261130_m13_freeze/TEXT_DIFF.txt
+c4c154d3ce61bb9997df357c7238a15a932ab70bed105f49c60e105da5cec252  runs/20261130_m13_freeze/synthetic_replay_check.json
+8d1b1bf76326780d35db10a798e139ff469df96593deaabbf7062cee2b039be1  runs/20261130_m13_freeze/review/coldread.json
+1fd91233b9ecf3c94c607ccfd166e5c493ec6cf5496d1417caf270e4dcacb8c5  runs/20261130_m13_freeze/review/COLDREAD_FINAL_zh.md
+e5fdf8b437c950b0280955800764f6d1c8800de47c68c8abe53ec2c0d562a826  runs/20261130_m13_freeze/rehearsal_F/carrier-1/1/manifest.json
+6c35dba66f3db56c928534960b0ba0feda67415465fdfbc2c2f0e3cc9eaaf216  runs/20261130_m13_freeze/rehearsal_F/carrier-1/1-5/2/manifest.json
+a1e07bc77f3cbf9a46a0a3fbe0c171202630d985d59bc5979177a4633d24901a  runs/20261130_m13_freeze/rehearsal_F/carrier-1/1-5/3/manifest.json
+cd5db8a2563e146172b311d16c448a0a320ca43595c1f04b206302c72f9a1e6f  runs/20261130_m13_freeze/rehearsal_F/carrier-1/1-5/4a/manifest.json
+a6751262b949a286c14ca2fde74c62aaaeef828c4b7e688430be7a97ebbff8c1  runs/20261130_m13_freeze/rehearsal_F/carrier-1/1-5/4b/manifest.json
+2e965106115ac7d24c7f0c4795337b5780259ff93e6b7fd12398f7facc7c0a2f  runs/20261130_m13_freeze/rehearsal_F/carrier-1/1-5/4c/manifest.json
+4f837b08d9dc03f741431a5799450edabcb2d3e3252054cfa948675eb768bed0  runs/20261130_m13_freeze/rehearsal_F/carrier-1/6-10/2/manifest.json
+0c61b8195fb5fc73254616b6fe754fc03290acfe6c296dbd7fb01c21f3737548  runs/20261130_m13_freeze/rehearsal_F/carrier-1/6-10/3/manifest.json
+f6368d9aca693646eb4e6eeb258c74f5d0619b51e2b7a5abe9278ad2e8f609ae  runs/20261130_m13_freeze/rehearsal_F/carrier-1/6-10/4a/manifest.json
+4c8376275599f554b904d289364072ba36687481b8b671c551770c31e13c1daf  runs/20261130_m13_freeze/rehearsal_F/carrier-1/6-10/4b/manifest.json
+76c955aeff79b36487e6109a692dc36486229940e834cdeb97045faee57e3774  runs/20261130_m13_freeze/rehearsal_F/carrier-1/6-10/4c/manifest.json
+a9aa59a997522712425dd52d7c25cd83c7e52b3dc1062e7d7887a8ac3f2fc746  runs/20261130_m13_freeze/rehearsal_F/carrier-1/11-15/2/manifest.json
+56a1d6e8752544827a20196cd89bb8ce2640ddda74a8a43b0c93b7720d32967a  runs/20261130_m13_freeze/rehearsal_F/carrier-1/11-15/3/manifest.json
+cd106008359f9916a430eef377050e024497721e3f52da8300ff3f8f25732577  runs/20261130_m13_freeze/rehearsal_F/carrier-1/11-15/4a/manifest.json
+37259b20a2072428cb09396aa633db8a79573b108d149edcf90e916621ae6ee4  runs/20261130_m13_freeze/rehearsal_F/carrier-1/11-15/4b/manifest.json
+17987ed36b3133f1762d34af2584f069a81498dd4a64b798fa3cd510792142ad  runs/20261130_m13_freeze/rehearsal_F/carrier-1/11-15/4c/manifest.json
+f163587356354e7f75953008c6e3c88a074693d2f5bf2843cb49991860998393  runs/20261130_m13_freeze/rehearsal_F/carrier-1/16-18/2/manifest.json
+d86a629e0e15a8e60544705e64ea49c7d8e74858f4e193a4865345db5c19e9e2  runs/20261130_m13_freeze/rehearsal_F/carrier-1/16-18/3/manifest.json
+0f99fb933f0736ea8c187d2040e0e23399e7d313218bf939764e7dc9d7647e19  runs/20261130_m13_freeze/rehearsal_F/carrier-1/16-18/4a/manifest.json
+c45aa150991c0a3a119d48e7f183284f76e7b23e0f3f460e904062b8ea275e28  runs/20261130_m13_freeze/rehearsal_F/carrier-1/16-18/4b/manifest.json
+ccff05cb78d54c37ae715c1525a734be99b9bf98e63f2048f3c98b3b19320877  runs/20261130_m13_freeze/rehearsal_F/carrier-1/16-18/4c/manifest.json

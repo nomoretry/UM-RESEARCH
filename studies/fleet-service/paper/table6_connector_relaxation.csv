@@ -1,0 +1,4 @@
+Ranks,Exact feasible (of 35),Relaxed feasible (of 35),Exact port/warehouse (kW),Relaxed port/warehouse (kW),Same minimum,Exact bill (EUR/yr),Relaxed bill (EUR/yr),Understatement (EUR/yr),Understatement (percent of exact bill)
+1-5,24,24,40/20,40/20,Yes,"17,641.58–17,641.79","17,640.56",1.02–1.23,0.00581–0.00696
+6-10,22,22,30/20,30/20,Yes,"11,859.57–11,859.65","11,859.41",0.16–0.23,0.00137–0.00196
+11-15,20,20,40/20,40/20,Yes,"25,790.48–25,790.61","25,787.23",3.26–3.38,0.01263–0.01312

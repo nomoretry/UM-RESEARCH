@@ -1,0 +1,160 @@
+"""Shared layout, type sizes and colour code for the six paper figures.
+
+Every figure is drawn at its placed width of 190 mm, with axes positioned in millimetres. One colour code
+is used throughout: the selected least-cost build, the cheapest build serving both periods, other
+sizing-feasible builds and the 50/50 kW baseline that defines the registered duties.
+
+The rcParams block and the type-size check follow the MIT-licensed ``nature_style`` module,
+Copyright (c) 2026 Churui Huang (SPDX-License-Identifier: MIT). The full licence text is in
+LICENSE-nature_style.txt next to this file.
+"""
+import re
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib import font_manager  # noqa: E402
+from matplotlib.text import Text  # noqa: E402
+
+MM = 1 / 25.4
+W = 190.0                      # placed width of every figure, mm
+BODY, TICK, LETTER = 9.0, 8.5, 10.5   # point sizes on the page
+TYPE_RANGE = (5.0, 12.0)       # every text object must fall inside this range, in points
+
+SELECTED = "#D55E00"           # selected least-cost build (square / solid line)
+CHEAPEST = "#08519C"           # cheapest build serving both periods (star / dashed line)
+OTHER = "#A8A8A8"              # other sizing-feasible builds (open circle / thin line)
+BASELINE = "#4D4D4D"           # 50/50 kW baseline that defines registered duties (long dash)
+INK = "#1A1A1A"
+MUTED = "#6E6E6E"
+LIGHT = "#D9D9D9"              # sizing period / neutral cells
+LONG_DASH = (0, (6, 2.2))
+COHORTS = ("1-5", "6-10", "11-15")
+LATIN = ["Arial", "Liberation Sans", "Helvetica", "DejaVu Sans"]
+CJK = ["SimSun", "Noto Serif CJK SC", "Noto Sans CJK SC", "Source Han Serif SC", "Microsoft YaHei"]
+
+
+def trucks(label):
+    return "Trucks " + label.replace("-", "–")
+
+
+def ratings(build):
+    plugs, port, warehouse = map(int, re.fullmatch(r"p(\d+)-(\d+)-w(\d+)", build).groups())
+    assert plugs == 1, build
+    return f"{port}/{warehouse} kW"
+
+
+def apply_style():
+    plt.rcParams.update({
+        "font.family": "sans-serif",
+        "font.sans-serif": LATIN,
+        "font.serif": ["Times New Roman", "DejaVu Serif"],
+        "font.size": BODY,
+        "axes.labelsize": TICK,
+        "axes.titlesize": TICK,
+        "xtick.labelsize": TICK,
+        "ytick.labelsize": TICK,
+        "legend.fontsize": TICK,
+        "figure.titlesize": LETTER,
+        "mathtext.fontset": "custom",
+        "mathtext.rm": "Arial",
+        "mathtext.it": "Arial:italic",
+        "mathtext.bf": "Arial:bold",
+        "mathtext.default": "regular",
+        "axes.unicode_minus": False,
+        "axes.linewidth": 0.6,
+        "lines.linewidth": 1.0,
+        "lines.markersize": 3.0,
+        "patch.linewidth": 0.4,
+        "xtick.major.width": 0.6,
+        "ytick.major.width": 0.6,
+        "xtick.minor.width": 0.4,
+        "ytick.minor.width": 0.4,
+        "xtick.major.size": 2.5,
+        "ytick.major.size": 2.5,
+        "xtick.minor.size": 1.5,
+        "ytick.minor.size": 1.5,
+        "xtick.direction": "out",
+        "ytick.direction": "out",
+        "axes.grid": False,
+        "grid.linestyle": "--",
+        "grid.linewidth": 0.4,
+        "grid.alpha": 0.3,
+        "legend.frameon": False,
+        "legend.handlelength": 1.6,
+        "legend.handletextpad": 0.6,
+        "legend.columnspacing": 2.0,
+        "axes.prop_cycle": matplotlib.cycler(
+            color=["#E64B35", "#4DBBD5", "#00A087", "#3C5488", "#F39B7F", "#8491B4"]),
+        "figure.dpi": 300,
+        "savefig.dpi": 300,
+        "savefig.bbox": "standard",
+        "savefig.pad_inches": 0.02,
+        "savefig.transparent": False,
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
+        "svg.fonttype": "none",
+        "hatch.linewidth": 0.5,
+    })
+
+
+def use_chinese():
+    """Add a Chinese face after the Latin one; stop with a clear message when none is installed."""
+    installed = {f.name for f in font_manager.fontManager.ttflist}
+    face = next((name for name in CJK if name in installed), None)
+    if face is None:
+        raise SystemExit("The Chinese summary figure needs one of these fonts: " + ", ".join(CJK))
+    plt.rcParams["font.family"] = ["Arial", face] if "Arial" in installed else [*LATIN[1:], face]
+
+
+def start(height_mm, chinese=False):
+    apply_style()
+    if chinese:
+        use_chinese()
+    return plt.figure(figsize=(W * 1.0 * MM, height_mm * 1.0 * MM))
+
+
+def axes_mm(fig, height_mm, left, top, width, height):
+    return fig.add_axes([left / W, 1 - (top + height) / height_mm, width / W, height / height_mm])
+
+
+def letter(fig, ax, height_mm, char, text, dx=-9.0, dy=2.0):
+    """Bold lowercase letter at the axes' top-left, with the panel title beside it."""
+    x0 = ax.get_position().x0
+    y1 = ax.get_position().y1
+    fig.text(x0 + dx / W, y1 + dy / height_mm, char, fontsize=LETTER, fontweight="bold", va="bottom", ha="left")
+    if text:
+        fig.text(x0 + (dx + 4.0) / W, y1 + dy / height_mm, text, fontsize=TICK, va="bottom", ha="left")
+
+
+def clean_axes(ax, grid_axis="y"):
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    if grid_axis:
+        ax.grid(axis=grid_axis, linestyle="--", linewidth=0.4, alpha=0.3, zorder=0)
+        if grid_axis == "y":
+            ax.xaxis.grid(False)
+        elif grid_axis == "x":
+            ax.yaxis.grid(False)
+    ax.set_axisbelow(True)
+    return ax
+
+
+def check_type(fig):
+    """Figures are drawn at their placed width, so drawn point sizes are the sizes on the page."""
+    sizes = {round(t.get_fontsize(), 2) for t in fig.findobj(Text) if t.get_text().strip()}
+    outside = sorted(s for s in sizes if not TYPE_RANGE[0] <= s <= TYPE_RANGE[1])
+    if outside:
+        raise ValueError(f"Type sizes outside {TYPE_RANGE} pt: {outside}")
+
+
+def save(fig, stem):
+    """Write PDF and 300 dpi PNG without creation times or software names."""
+    check_type(fig)
+    for i, ax in enumerate(fig.axes):
+        ax.xaxis.set_gid(f"x_axis_{i}")
+        ax.yaxis.set_gid(f"y_axis_{i}")
+    fig.savefig(stem.with_suffix(".pdf"), dpi=300,
+                metadata={"Creator": None, "Producer": None, "CreationDate": None})
+    fig.savefig(stem.with_suffix(".png"), dpi=300, metadata={"Software": None})

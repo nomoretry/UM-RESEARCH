@@ -1,0 +1,5 @@
+cohort,role,complete_days_sizing,complete_days_test,test_day_minimum,outcome
+1-5,Post hoc reference,136,57,28,Failed
+6-10,Primary,138,50,28,Failed
+11-15,Primary,165,55,28,Failed
+16-18,Secondary,72,21,28,Not evaluable

@@ -1,0 +1,6694 @@
+{
+  "classification": "post hoc development evaluation",
+  "cohorts": {
+    "1-5": {
+      "choices": {
+        "E1": {
+          "design": "p1-40-w20",
+          "evaluation": {
+            "battery_kwh": [
+              46.23712400000011,
+              46.23712400000011
+            ],
+            "events": [
+              1.0,
+              1.0
+            ],
+            "outcome": "failed",
+            "total_costs": [
+              [
+                18150.402331297966,
+                18150.606164475266
+              ],
+              [
+                18893.25947415511,
+                18893.46330733241
+              ],
+              [
+                20007.545188440825,
+                20007.749021618125
+              ]
+            ]
+          },
+          "no_solution": false,
+          "premium": [
+            0.0,
+            0.0
+          ],
+          "requirements": {
+            "PORT": {
+              "exceeds_menu": false,
+              "raw_kw": 17.115527950310558,
+              "required_kw": 17.115527950310558,
+              "rho": 1.031055900621118,
+              "second_is_zero": false,
+              "weekly_max_kw": [
+                11.0,
+                10.8,
+                6.6,
+                8.9,
+                11.8,
+                8.2,
+                16.6,
+                9.2,
+                16.1,
+                14.7,
+                15.4,
+                9.9
+              ]
+            },
+            "WAREHOUSE": {
+              "exceeds_menu": false,
+              "raw_kw": 12.3,
+              "required_kw": 12.3,
+              "rho": 1.0,
+              "second_is_zero": true,
+              "weekly_max_kw": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                12.3,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "sizing_bill": [
+            17641.58344855511,
+            17641.78728173241
+          ]
+        },
+        "E2": {
+          "design": "p1-50-w50",
+          "evaluation": {
+            "battery_kwh": [
+              0.0,
+              0.0
+            ],
+            "events": [
+              0.0,
+              0.0
+            ],
+            "outcome": "held",
+            "total_costs": [
+              [
+                24221.866626525927,
+                24222.180922002
+              ],
+              [
+                24221.866626525927,
+                24222.180922002
+              ],
+              [
+                24221.866626525927,
+                24222.180922002
+              ]
+            ]
+          },
+          "no_solution": false,
+          "premium": [
+            6580.0793447935175,
+            6580.597473446891
+          ],
+          "requirements": {
+            "PORT": {
+              "exceeds_menu": true,
+              "max_battery_kwh": 686.6207384999999,
+              "min_positive_hours": 8.604224722222217,
+              "raw_kw": 88.6671322863391,
+              "required_kw": 50.0
+            },
+            "WAREHOUSE": {
+              "exceeds_menu": true,
+              "max_battery_kwh": 123.85121400000003,
+              "min_positive_hours": 0.01410999999999755,
+              "raw_kw": 9752.832034020123,
+              "required_kw": 50.0
+            }
+          },
+          "sizing_bill": [
+            24221.866626525927,
+            24222.180922002
+          ]
+        },
+        "E3": {
+          "design": "p1-50-w50",
+          "evaluation": {
+            "battery_kwh": [
+              0.0,
+              0.0
+            ],
+            "events": [
+              0.0,
+              0.0
+            ],
+            "outcome": "held",
+            "total_costs": [
+              [
+                24221.866626525927,
+                24222.180922002
+              ],
+              [
+                24221.866626525927,
+                24222.180922002
+              ],
+              [
+                24221.866626525927,
+                24222.180922002
+              ]
+            ]
+          },
+          "no_solution": false,
+          "premium": [
+            6580.0793447935175,
+            6580.597473446891
+          ],
+          "requirements": {
+            "PORT": {
+              "exceeds_menu": true,
+              "raw_kw": null,
+              "required_kw": 50.0
+            },
+            "WAREHOUSE": {
+              "exceeds_menu": true,
+              "raw_kw": null,
+              "required_kw": 50.0
+            }
+          },
+          "sizing_bill": [
+            24221.866626525927,
+            24222.180922002
+          ]
+        },
+        "cheapest": {
+          "design": "p1-40-w20",
+          "evaluation": {
+            "battery_kwh": [
+              46.23712400000011,
+              46.23712400000011
+            ],
+            "events": [
+              1.0,
+              1.0
+            ],
+            "outcome": "failed",
+            "total_costs": [
+              [
+                18150.402331297966,
+                18150.606164475266
+              ],
+              [
+                18893.25947415511,
+                18893.46330733241
+              ],
+              [
+                20007.545188440825,
+                20007.749021618125
+              ]
+            ]
+          },
+          "no_solution": false,
+          "premium": [
+            0.0,
+            0.0
+          ],
+          "requirements": {},
+          "sizing_bill": [
+            17641.58344855511,
+            17641.78728173241
+          ]
+        }
+      },
+      "evaluation": {
+        "2021-12-20": [
+          {
+            "dates": [
+              "2021-12-21"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 2.4,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-23"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 5.0,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-21",
+              "2021-12-22",
+              "2021-12-23"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 2.0,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-21",
+              "2021-12-22"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 4.2,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          }
+        ],
+        "2021-12-27": [],
+        "2022-01-03": [
+          {
+            "dates": [
+              "2022-01-06"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 8.7,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-05"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 8.7,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-07"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 3.3,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-04",
+              "2022-01-05"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          }
+        ],
+        "2022-01-10": [
+          {
+            "dates": [
+              "2022-01-14"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 7.5,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-10"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 1.7,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-12",
+              "2022-01-13"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 8.7,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-10"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 3.4,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-14"
+            ],
+            "segment": 5,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 8.4,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-10",
+              "2022-01-11",
+              "2022-01-12",
+              "2022-01-13",
+              "2022-01-14"
+            ],
+            "segment": 6,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 3.1,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          }
+        ],
+        "2022-01-17": [
+          {
+            "dates": [
+              "2022-01-19"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 30.7,
+                "priced_kw": 40
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-17"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 3.2,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-19"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 3.6,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-21"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 2.3,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-18",
+              "2022-01-19"
+            ],
+            "segment": 5,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 7.4,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-21"
+            ],
+            "segment": 6,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 1.1,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-19"
+            ],
+            "segment": 7,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 3.0,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          }
+        ],
+        "2022-01-24": [
+          {
+            "dates": [
+              "2022-01-25",
+              "2022-01-26"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 5.2,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-28",
+              "2022-01-29"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 3.4,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-24"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-24"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 2.7,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-26"
+            ],
+            "segment": 5,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 6.9,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-29"
+            ],
+            "segment": 6,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          }
+        ],
+        "2022-01-31": [
+          {
+            "dates": [
+              "2022-01-31",
+              "2022-02-01",
+              "2022-02-02"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 10.6,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-31",
+              "2022-02-01",
+              "2022-02-02",
+              "2022-02-03",
+              "2022-02-04"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 34.2,
+                "priced_kw": 40
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-02-01"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 10.6,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-02-03"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 4.7,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          }
+        ]
+      },
+      "selection": {
+        "2021-09-27": [
+          {
+            "dates": [
+              "2021-09-27"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 18.50221416666667,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 3.1685119444444427,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-09-29"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 17.88091388888889,
+                "kw": 11.0,
+                "minimum_battery_kwh": 176.221681,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 12.1
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-09-29"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 19.54370972222222,
+                "kw": 4.2,
+                "minimum_battery_kwh": 73.58100749999991,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 4.8
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.46029138888889065,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-01"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 21.840004444444457,
+                "kw": 2.9,
+                "minimum_battery_kwh": 56.24499599999996,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 3.2
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-09-27",
+              "2021-09-28",
+              "2021-09-29",
+              "2021-09-30",
+              "2021-10-01"
+            ],
+            "segment": 5,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 86.30804944444444,
+                "kw": 8.9,
+                "minimum_battery_kwh": 686.6207384999999,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 9.9
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 1.6115197222222188,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-10-04": [
+          {
+            "dates": [
+              "2021-10-09"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 14.009885,
+                "kw": 8.7,
+                "minimum_battery_kwh": 109.390311,
+                "priced_kw": 20,
+                "scaled": {
+                  "cause": "single_truck_leg_boundary",
+                  "deficit_kwh": 0.3293421000000052,
+                  "exceeds_50": true,
+                  "kw": null
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "cause": "single_truck_leg_boundary",
+                  "deficit_kwh": 0.3293421000000052,
+                  "exceeds_50": true,
+                  "kw": null
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-04"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 19.158634166666666,
+                "kw": 5.4,
+                "minimum_battery_kwh": 92.77237799999997,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 6.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-06",
+              "2021-10-07"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 38.23002638888889,
+                "kw": 10.8,
+                "minimum_battery_kwh": 261.151285,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 13.6
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-05",
+              "2021-10-06"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 37.66890805555557,
+                "kw": 6.2,
+                "minimum_battery_kwh": 186.2912930000005,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 8.7
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.5797688888888767,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-04",
+              "2021-10-05",
+              "2021-10-06",
+              "2021-10-07"
+            ],
+            "segment": 5,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 69.85358444444445,
+                "kw": 9.0,
+                "minimum_battery_kwh": 482.28542600000026,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 11.8
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.9801322222222174,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-10-11": [
+          {
+            "dates": [
+              "2021-10-11"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 18.267989444444446,
+                "kw": 6.6,
+                "minimum_battery_kwh": 107.87564749999996,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 7.4
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.5009097222222237,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-13"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 20.446445277777784,
+                "kw": 3.5,
+                "minimum_battery_kwh": 63.348112000000015,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 3.8
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-15"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 21.88665416666666,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.7546158333333399,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-14"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 21.643209444444437,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.9407358333333378,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-11",
+              "2021-10-12",
+              "2021-10-13",
+              "2021-10-14",
+              "2021-10-15"
+            ],
+            "segment": 5,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 89.57299333333333,
+                "kw": 4.9,
+                "minimum_battery_kwh": 392.8204390000001,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 5.6
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 3.78133222222222,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-10-18": [
+          {
+            "dates": [
+              "2021-10-22"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 10.593725277777775,
+                "kw": 4.0,
+                "minimum_battery_kwh": 38.086388499999586,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 5.1
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 1.4127830555555647,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-20",
+              "2021-10-21",
+              "2021-10-22"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 56.49389388888889,
+                "kw": 8.9,
+                "minimum_battery_kwh": 344.4232015000007,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 10.5
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.8042552777777625,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-18",
+              "2021-10-19",
+              "2021-10-20",
+              "2021-10-21",
+              "2021-10-22"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 89.83949722222222,
+                "kw": 4.8,
+                "minimum_battery_kwh": 386.2902259999996,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 5.5
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 2.946366111111123,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-10-25": [
+          {
+            "dates": [
+              "2021-10-27"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 21.636051111111108,
+                "kw": 3.8,
+                "minimum_battery_kwh": 72.411023,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 4.1
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-29"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 20.296901388888895,
+                "kw": 2.0,
+                "minimum_battery_kwh": 34.70773049999951,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 2.4
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.9428947222222329,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-26",
+              "2021-10-27",
+              "2021-10-28",
+              "2021-10-29"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 66.75539638888888,
+                "kw": 11.8,
+                "minimum_battery_kwh": 538.1757544999997,
+                "priced_kw": 20,
+                "scaled": {
+                  "cause": "single_truck_leg_boundary",
+                  "deficit_kwh": 5.650236600000426,
+                  "exceeds_50": true,
+                  "kw": null
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 2.3495819444444503,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "cause": "single_truck_leg_boundary",
+                  "deficit_kwh": 5.650236600000426,
+                  "exceeds_50": true,
+                  "kw": null
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-25"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 18.16600111111111,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 1.455666388888888,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-25",
+              "2021-10-26",
+              "2021-10-27",
+              "2021-10-28",
+              "2021-10-29"
+            ],
+            "segment": 5,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 87.01254027777779,
+                "kw": 5.5,
+                "minimum_battery_kwh": 423.2859725000004,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 6.2
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 3.19742749999999,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-11-01": [
+          {
+            "dates": [
+              "2021-11-05"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 18.079981388888896,
+                "kw": 5.6,
+                "minimum_battery_kwh": 90.443982,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 6.2
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-03"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 19.128185000000002,
+                "kw": 8.2,
+                "minimum_battery_kwh": 140.12224900000018,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 9.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.03514833333332869,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-04"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 16.748265555555555,
+                "kw": 5.3,
+                "minimum_battery_kwh": 78.81400699999924,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 6.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.5868211111111274,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-04",
+              "2021-11-05"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 29.584950277777793,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.5
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 10.461117222222203,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-11-08": [
+          {
+            "dates": [
+              "2021-11-10",
+              "2021-11-11"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 40.12721972222221,
+                "kw": 5.0,
+                "minimum_battery_kwh": 178.62784049999993,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 5.5
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.25894694444444516,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-10"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 18.009093888888884,
+                "kw": 2.5,
+                "minimum_battery_kwh": 40.24339749999987,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 3.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.8749736111111133,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-08"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 9.171999166666666,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 14.344816666666667,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-10",
+              "2021-11-11",
+              "2021-11-12"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 55.0323305555556,
+                "kw": 16.6,
+                "minimum_battery_kwh": 321.33740900000004,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 20.3
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 1.0950466666666672,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-11-15": [
+          {
+            "dates": [
+              "2021-11-19"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 19.31079916666666,
+                "kw": 4.9,
+                "minimum_battery_kwh": 83.55792999999989,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 5.5
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.4913955555555579,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-15",
+              "2021-11-16",
+              "2021-11-17"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 55.21286166666667,
+                "kw": 9.2,
+                "minimum_battery_kwh": 455.23738649999996,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 10.8
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.7165236111111123,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-16",
+              "2021-11-17",
+              "2021-11-18",
+              "2021-11-19"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 79.77557,
+                "kw": 4.7,
+                "minimum_battery_kwh": 333.662564,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 5.2
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.8774772222222207,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-15",
+              "2021-11-16",
+              "2021-11-17",
+              "2021-11-18",
+              "2021-11-19"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 93.46208333333331,
+                "kw": 4.9,
+                "minimum_battery_kwh": 409.3286529999999,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 5.4
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.8789366666666656,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-11-22": [
+          {
+            "dates": [
+              "2021-11-26"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 8.604224722222217,
+                "kw": 6.2,
+                "minimum_battery_kwh": 47.903376499999666,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 9.4
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 11.267346666666679,
+                "kw": 12.3,
+                "minimum_battery_kwh": 123.85121400000003,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 14.7
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-22",
+              "2021-11-23"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 37.95367722222221,
+                "kw": 9.5,
+                "minimum_battery_kwh": 323.96585999999985,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 10.6
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.5603066666666696,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-25",
+              "2021-11-26"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 37.48868722222222,
+                "kw": 16.1,
+                "minimum_battery_kwh": 360.83361049999996,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 19.3
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.023077499999999418,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-25"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 18.10424666666666,
+                "kw": 4.9,
+                "minimum_battery_kwh": 78.84008299999994,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 5.5
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.40638777777777857,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-22"
+            ],
+            "segment": 5,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 22.855557499999996,
+                "kw": 0.7,
+                "minimum_battery_kwh": 13.684811999999994,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.8
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-11-29": [
+          {
+            "dates": [
+              "2021-11-29"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 21.997764166666666,
+                "kw": 0.1,
+                "minimum_battery_kwh": 1.5666009999999915,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.1
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-03"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 19.721666388888934,
+                "kw": 2.9,
+                "minimum_battery_kwh": 50.08252350000009,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 3.2
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.14920916666666623,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-30",
+              "2021-12-01",
+              "2021-12-02",
+              "2021-12-03"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 71.1151497222222,
+                "kw": 14.7,
+                "minimum_battery_kwh": 648.4102455000002,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 19.6
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 1.0432491666666655,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-29"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 19.268560277777777,
+                "kw": 7.6,
+                "minimum_battery_kwh": 131.658815,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 8.4
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-01"
+            ],
+            "segment": 5,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 17.884953333333335,
+                "kw": 3.8,
+                "minimum_battery_kwh": 59.70311099999995,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 4.2
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.4039077777777796,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-12-06": [
+          {
+            "dates": [
+              "2021-12-08"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 21.896391944444442,
+                "kw": 1.1,
+                "minimum_battery_kwh": 21.388442999999995,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 1.2
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-06"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 17.073904166666665,
+                "kw": 7.5,
+                "minimum_battery_kwh": 114.17059399999994,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 8.3
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.1977688888888906,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-08"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 15.049162499999996,
+                "kw": 15.4,
+                "minimum_battery_kwh": 207.53336100000018,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 17.1
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.4835933333333287,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-10"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 20.07905277777777,
+                "kw": 2.6,
+                "minimum_battery_kwh": 46.33536149999986,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 3.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.38125027777778087,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-06"
+            ],
+            "segment": 5,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 17.425336388888887,
+                "kw": 6.3,
+                "minimum_battery_kwh": 98.4013205,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 7.1
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.46552861111111005,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-10"
+            ],
+            "segment": 6,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 19.08480777777777,
+                "kw": 4.7,
+                "minimum_battery_kwh": 79.8876624999995,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 5.3
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.354640833333345,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-07",
+              "2021-12-08"
+            ],
+            "segment": 7,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 36.12930027777779,
+                "kw": 7.6,
+                "minimum_battery_kwh": 244.93528100000015,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 8.3
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.01410999999999755,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-12-13": [
+          {
+            "dates": [
+              "2021-12-15",
+              "2021-12-16"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 37.28355944444444,
+                "kw": 7.4,
+                "minimum_battery_kwh": 247.84678299999996,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 8.2
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-14",
+              "2021-12-15",
+              "2021-12-16",
+              "2021-12-17"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 70.971855,
+                "kw": 9.9,
+                "minimum_battery_kwh": 592.1039065,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 11.2
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 1.5767275000000003,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-13"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 18.170809166666665,
+                "kw": 5.5,
+                "minimum_battery_kwh": 88.96486000000004,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 6.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-15",
+              "2021-12-16"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 37.35406249999999,
+                "kw": 3.2,
+                "minimum_battery_kwh": 104.91279100000031,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 3.6
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 1.1275572222222157,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "test_max_kw": {
+        "PORT": 34.2,
+        "WAREHOUSE": 30.7
+      }
+    },
+    "11-15": {
+      "choices": {
+        "E1": {
+          "design": "p1-40-w30",
+          "evaluation": {
+            "battery_kwh": [
+              16.44678849999991,
+              16.44678849999991
+            ],
+            "events": [
+              1.0,
+              1.0
+            ],
+            "outcome": "failed",
+            "total_costs": [
+              [
+                26812.40537158013,
+                26812.56732759179
+              ],
+              [
+                27555.262514437276,
+                27555.424470448936
+              ],
+              [
+                28669.54822872299,
+                28669.71018473465
+              ]
+            ]
+          },
+          "no_solution": false,
+          "premium": [
+            601.4968990298876,
+            601.7849671014628
+          ],
+          "requirements": {
+            "PORT": {
+              "exceeds_menu": false,
+              "raw_kw": 19.722666666666665,
+              "required_kw": 19.722666666666665,
+              "rho": 1.1466666666666667,
+              "second_is_zero": false,
+              "weekly_max_kw": [
+                12.8,
+                13.7,
+                12.5,
+                17.2,
+                13.4,
+                13.7,
+                11.2,
+                13.8,
+                14.2,
+                14.7,
+                15.0,
+                11.0
+              ]
+            },
+            "WAREHOUSE": {
+              "exceeds_menu": false,
+              "raw_kw": 22.656410256410258,
+              "required_kw": 22.656410256410258,
+              "rho": 1.205128205128205,
+              "second_is_zero": false,
+              "weekly_max_kw": [
+                0.0,
+                5.8,
+                0.0,
+                0.0,
+                18.8,
+                0.0,
+                15.6,
+                0.0,
+                0.0,
+                0.0,
+                7.8,
+                0.0
+              ]
+            }
+          },
+          "sizing_bill": [
+            26392.106342894418,
+            26392.268298906078
+          ]
+        },
+        "E2": {
+          "design": "p1-50-w50",
+          "evaluation": {
+            "battery_kwh": [
+              0.0,
+              0.0
+            ],
+            "events": [
+              0.0,
+              0.0
+            ],
+            "outcome": "held",
+            "total_costs": [
+              [
+                31846.01490154671,
+                31846.269387305132
+              ],
+              [
+                31846.01490154671,
+                31846.269387305132
+              ],
+              [
+                31846.01490154671,
+                31846.269387305132
+              ]
+            ]
+          },
+          "no_solution": false,
+          "premium": [
+            6055.40545768218,
+            6055.786055500517
+          ],
+          "requirements": {
+            "PORT": {
+              "exceeds_menu": true,
+              "max_battery_kwh": 878.7380309999999,
+              "min_positive_hours": 2.4120061111111153,
+              "raw_kw": 404.79814105869843,
+              "required_kw": 50.0
+            },
+            "WAREHOUSE": {
+              "exceeds_menu": true,
+              "max_battery_kwh": 167.819167,
+              "min_positive_hours": 0.17686388888888208,
+              "raw_kw": 1054.2895007146517,
+              "required_kw": 50.0
+            }
+          },
+          "sizing_bill": [
+            31846.01490154671,
+            31846.269387305132
+          ]
+        },
+        "E3": {
+          "design": "p1-50-w50",
+          "evaluation": {
+            "battery_kwh": [
+              0.0,
+              0.0
+            ],
+            "events": [
+              0.0,
+              0.0
+            ],
+            "outcome": "held",
+            "total_costs": [
+              [
+                31846.01490154671,
+                31846.269387305132
+              ],
+              [
+                31846.01490154671,
+                31846.269387305132
+              ],
+              [
+                31846.01490154671,
+                31846.269387305132
+              ]
+            ]
+          },
+          "no_solution": false,
+          "premium": [
+            6055.40545768218,
+            6055.786055500517
+          ],
+          "requirements": {
+            "PORT": {
+              "exceeds_menu": true,
+              "raw_kw": null,
+              "required_kw": 50.0
+            },
+            "WAREHOUSE": {
+              "exceeds_menu": true,
+              "raw_kw": null,
+              "required_kw": 50.0
+            }
+          },
+          "sizing_bill": [
+            31846.01490154671,
+            31846.269387305132
+          ]
+        },
+        "cheapest": {
+          "design": "p1-40-w20",
+          "evaluation": {
+            "battery_kwh": [
+              25.952155999999945,
+              25.952155999999945
+            ],
+            "events": [
+              1.0,
+              1.0
+            ],
+            "outcome": "failed",
+            "total_costs": [
+              [
+                26239.026881061756,
+                26239.152993121672
+              ],
+              [
+                26981.8840239189,
+                26982.010135978817
+              ],
+              [
+                28096.169738204615,
+                28096.29585026453
+              ]
+            ]
+          },
+          "no_solution": false,
+          "premium": [
+            0.0,
+            0.0
+          ],
+          "requirements": {},
+          "sizing_bill": [
+            25790.483331804615,
+            25790.60944386453
+          ]
+        }
+      },
+      "evaluation": {
+        "2021-12-20": [
+          {
+            "dates": [
+              "2021-12-20",
+              "2021-12-21",
+              "2021-12-22",
+              "2021-12-23"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 12.3,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          }
+        ],
+        "2021-12-27": [],
+        "2022-01-03": [
+          {
+            "dates": [
+              "2022-01-04"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-04"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 11.2,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-07"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 5.3,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          }
+        ],
+        "2022-01-10": [
+          {
+            "dates": [
+              "2022-01-10",
+              "2022-01-11",
+              "2022-01-12",
+              "2022-01-13"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 21.1,
+                "priced_kw": 30
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-12"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 10.1,
+                "priced_kw": 20
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-14"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 38.3,
+                "priced_kw": 40
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 31.9,
+                "priced_kw": 40
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-12",
+              "2022-01-13",
+              "2022-01-14"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 12.4,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          }
+        ],
+        "2022-01-17": [
+          {
+            "dates": [
+              "2022-01-18",
+              "2022-01-19"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 18.7,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 3.8,
+                "priced_kw": 20
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-21"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 10.6,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-22"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.4,
+                "priced_kw": 20
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-18",
+              "2022-01-19",
+              "2022-01-20",
+              "2022-01-21"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 13.1,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-18",
+              "2022-01-19",
+              "2022-01-20",
+              "2022-01-21"
+            ],
+            "segment": 5,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 1.7,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          }
+        ],
+        "2022-01-24": [
+          {
+            "dates": [
+              "2022-01-28"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 9.6,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-24",
+              "2022-01-25",
+              "2022-01-26",
+              "2022-01-27",
+              "2022-01-28"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 10.6,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-27"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          }
+        ],
+        "2022-01-31": [
+          {
+            "dates": [
+              "2022-01-31",
+              "2022-02-01",
+              "2022-02-02"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 9.2,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-02-04"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 19.9,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-31",
+              "2022-02-01",
+              "2022-02-02",
+              "2022-02-03",
+              "2022-02-04"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 8.2,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-02-03"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 8.2,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          }
+        ]
+      },
+      "selection": {
+        "2021-09-27": [
+          {
+            "dates": [
+              "2021-09-30"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 14.718502777777772,
+                "kw": 11.1,
+                "minimum_battery_kwh": 146.17682150000087,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 16.6
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 1.8014952777777582,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-09-27",
+              "2021-09-28",
+              "2021-09-29",
+              "2021-09-30",
+              "2021-10-01"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 81.75841666666666,
+                "kw": 12.8,
+                "minimum_battery_kwh": 869.7427549999999,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 15.4
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 2.3422583333333344,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-09-30",
+              "2021-10-01"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 40.62213833333334,
+                "kw": 4.4,
+                "minimum_battery_kwh": 158.212698,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 4.8
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-10-04": [
+          {
+            "dates": [
+              "2021-10-04",
+              "2021-10-05"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 26.969294999999995,
+                "kw": 10.5,
+                "minimum_battery_kwh": 253.9496934999999,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 13.2
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 6.09879638888889,
+                "kw": 5.8,
+                "minimum_battery_kwh": 13.806468999999964,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 17.6
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-07"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 15.922978888888883,
+                "kw": 8.6,
+                "minimum_battery_kwh": 122.23006649999968,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 10.2
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 2.478039722222229,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-04",
+              "2021-10-05",
+              "2021-10-06"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 51.624856666666666,
+                "kw": 9.8,
+                "minimum_battery_kwh": 407.31825600000025,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 11.6
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 1.8714477777777745,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-08"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 16.645535277777768,
+                "kw": 13.7,
+                "minimum_battery_kwh": 205.01379400000002,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 16.8
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-04",
+              "2021-10-05",
+              "2021-10-06",
+              "2021-10-07"
+            ],
+            "segment": 5,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 78.16701194444445,
+                "kw": 6.1,
+                "minimum_battery_kwh": 427.6963215000002,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 6.8
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.26216916666666445,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-10-11": [
+          {
+            "dates": [
+              "2021-10-12",
+              "2021-10-13",
+              "2021-10-14"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 46.324653055555565,
+                "kw": 11.0,
+                "minimum_battery_kwh": 457.2813644999999,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 13.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 5.71425527777778,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 3.9
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-11",
+              "2021-10-12",
+              "2021-10-13",
+              "2021-10-14",
+              "2021-10-15"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 81.97379694444444,
+                "kw": 12.5,
+                "minimum_battery_kwh": 710.410761500001,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 14.4
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 5.1953119444444225,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-10-18": [
+          {
+            "dates": [
+              "2021-10-19",
+              "2021-10-20"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 32.76799222222222,
+                "kw": 17.2,
+                "minimum_battery_kwh": 218.78965999999986,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 21.3
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 2.728576111111113,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-22"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 16.968695555555556,
+                "kw": 12.2,
+                "minimum_battery_kwh": 185.4124870000001,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 13.5
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.24649166666666436,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-18",
+              "2021-10-19",
+              "2021-10-20",
+              "2021-10-21",
+              "2021-10-22"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 81.27671333333332,
+                "kw": 13.3,
+                "minimum_battery_kwh": 863.0526365000002,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 16.5
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 3.600355277777771,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-19"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 16.961287222222225,
+                "kw": 4.4,
+                "minimum_battery_kwh": 66.38669699999991,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 5.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.6161255555555575,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-10-25": [
+          {
+            "dates": [
+              "2021-10-29"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 12.847353888888893,
+                "kw": 2.8,
+                "minimum_battery_kwh": 31.638982500000225,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 4.9
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 7.215466388888884,
+                "kw": 18.8,
+                "minimum_battery_kwh": 121.661295,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 22.5
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-25",
+              "2021-10-26",
+              "2021-10-27",
+              "2021-10-28",
+              "2021-10-29"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 82.71023194444444,
+                "kw": 13.4,
+                "minimum_battery_kwh": 878.7380309999999,
+                "priced_kw": 20,
+                "scaled": {
+                  "cause": "single_truck_leg_boundary",
+                  "deficit_kwh": 2.8833117999996354,
+                  "exceeds_50": true,
+                  "kw": null
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 1.9822322222222264,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "cause": "single_truck_leg_boundary",
+                  "deficit_kwh": 2.8833117999996354,
+                  "exceeds_50": true,
+                  "kw": null
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-25"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 8.388280277777778,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 13.935438333333334,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-29"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 8.804689722222216,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 14.54372,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-11-01": [
+          {
+            "dates": [
+              "2021-11-02",
+              "2021-11-03",
+              "2021-11-04"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 43.33000861111111,
+                "kw": 9.7,
+                "minimum_battery_kwh": 376.0632509999991,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 11.3
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 5.161107777777799,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-02",
+              "2021-11-03",
+              "2021-11-04",
+              "2021-11-05"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 64.85053055555555,
+                "kw": 13.7,
+                "minimum_battery_kwh": 525.203355,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 16.9
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 5.352610833333339,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-11-08": [
+          {
+            "dates": [
+              "2021-11-12"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 15.223505833333334,
+                "kw": 10.6,
+                "minimum_battery_kwh": 145.15391599999953,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 16.7
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 2.314555555555565,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 2.1
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-10"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 2.4120061111111153,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 10.761513333333339,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-12"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 12.012720833333333,
+                "kw": 15.6,
+                "minimum_battery_kwh": 167.819167,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 17.1
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-09",
+              "2021-11-10",
+              "2021-11-11",
+              "2021-11-12"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 64.24443083333335,
+                "kw": 11.2,
+                "minimum_battery_kwh": 643.1606725000004,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 12.6
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 4.528545833333328,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-10",
+              "2021-11-11",
+              "2021-11-12"
+            ],
+            "segment": 5,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 60.389359166666665,
+                "kw": 4.9,
+                "minimum_battery_kwh": 266.10671900000034,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 5.5
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.17686388888888208,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-11-15": [
+          {
+            "dates": [
+              "2021-11-15",
+              "2021-11-16",
+              "2021-11-17",
+              "2021-11-18",
+              "2021-11-19"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 81.20043472222224,
+                "kw": 13.8,
+                "minimum_battery_kwh": 809.0734755000001,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 41.8
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 4.46151361111111,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 40.4
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-15",
+              "2021-11-16",
+              "2021-11-17",
+              "2021-11-18",
+              "2021-11-19"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 82.31424249999999,
+                "kw": 11.3,
+                "minimum_battery_kwh": 722.1143705000002,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 14.5
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 4.515864166666662,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-11-22": [
+          {
+            "dates": [
+              "2021-11-24"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 14.586572777777778,
+                "kw": 5.4,
+                "minimum_battery_kwh": 70.63186949999982,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 7.2
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 3.5374491666666703,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-25",
+              "2021-11-26"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 22.965487777777785,
+                "kw": 2.9,
+                "minimum_battery_kwh": 59.67581799999974,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 4.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 9.347860833333334,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-22",
+              "2021-11-23",
+              "2021-11-24"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 47.885668055555556,
+                "kw": 14.2,
+                "minimum_battery_kwh": 520.067305,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 17.4
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 2.5553505555555525,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-26"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 17.543514722222213,
+                "kw": 4.1,
+                "minimum_battery_kwh": 63.73371399999945,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 4.7
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.8705344444444564,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-23",
+              "2021-11-24",
+              "2021-11-25"
+            ],
+            "segment": 5,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 54.486818055555545,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 11.240998333333339,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-11-29": [
+          {
+            "dates": [
+              "2021-11-29"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 14.228946944444445,
+                "kw": 14.7,
+                "minimum_battery_kwh": 188.14541650000007,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 16.4
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.5696336111111104,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-01",
+              "2021-12-02"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 36.60581638888892,
+                "kw": 6.1,
+                "minimum_battery_kwh": 198.8007280000004,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 6.8
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.5158927777777687,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-02"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 8.291954999999993,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 14.007105000000017,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-29",
+              "2021-11-30",
+              "2021-12-01",
+              "2021-12-02",
+              "2021-12-03"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 78.63105472222222,
+                "kw": 7.6,
+                "minimum_battery_kwh": 468.4351080000007,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 10.7
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 10.390569444444429,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-30",
+              "2021-12-01",
+              "2021-12-02"
+            ],
+            "segment": 5,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 61.106767222222224,
+                "kw": 4.7,
+                "minimum_battery_kwh": 255.005251,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 5.2
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-12-06": [
+          {
+            "dates": [
+              "2021-12-06",
+              "2021-12-07",
+              "2021-12-08",
+              "2021-12-09",
+              "2021-12-10"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 77.37704444444445,
+                "kw": 11.4,
+                "minimum_battery_kwh": 526.4279690000005,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 14.3
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 10.844149444444437,
+                "kw": 7.8,
+                "minimum_battery_kwh": 28.702500000000043,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 21.6
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-10"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 12.99926361111111,
+                "kw": 2.3,
+                "minimum_battery_kwh": 26.500166000000178,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 3.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 1.1297294444444408,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-08"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 9.701633333333334,
+                "kw": 15.0,
+                "minimum_battery_kwh": 130.88318399999997,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 16.5
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-06",
+              "2021-12-07",
+              "2021-12-08",
+              "2021-12-09"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 48.71005805555555,
+                "kw": 13.9,
+                "minimum_battery_kwh": 495.49926050000033,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 17.2
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 22.49791944444444,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 1.2
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-07",
+              "2021-12-08",
+              "2021-12-09",
+              "2021-12-10"
+            ],
+            "segment": 5,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 79.59092000000003,
+                "kw": 5.7,
+                "minimum_battery_kwh": 402.63564499999984,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 6.3
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.28261111111111553,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-12-13": [
+          {
+            "dates": [
+              "2021-12-14"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 14.542048611111113,
+                "kw": 8.2,
+                "minimum_battery_kwh": 107.06953799999951,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 10.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 2.777068888888899,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-16"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 17.959141111111116,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 2.280477499999991,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-14"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 21.03865472222222,
+                "kw": 2.2,
+                "minimum_battery_kwh": 40.16530800000001,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 2.4
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-17"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 16.323294722222226,
+                "kw": 11.0,
+                "minimum_battery_kwh": 161.34871300000003,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 12.1
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "test_max_kw": {
+        "PORT": 38.3,
+        "WAREHOUSE": 31.9
+      }
+    },
+    "6-10": {
+      "choices": {
+        "E1": {
+          "design": "p1-30-w20",
+          "evaluation": {
+            "battery_kwh": [
+              24.378356499999853,
+              24.378356499999853
+            ],
+            "events": [
+              2.0,
+              2.0
+            ],
+            "outcome": "failed",
+            "total_costs": [
+              [
+                12674.870528117042,
+                12674.941111040005
+              ],
+              [
+                14160.584813831329,
+                14160.655396754291
+              ],
+              [
+                16389.156242402758,
+                16389.22682532572
+              ]
+            ]
+          },
+          "no_solution": false,
+          "premium": [
+            0.0,
+            0.0
+          ],
+          "requirements": {
+            "PORT": {
+              "exceeds_menu": false,
+              "raw_kw": 23.820253164556963,
+              "required_kw": 23.820253164556963,
+              "rho": 1.2278481012658229,
+              "second_is_zero": false,
+              "weekly_max_kw": [
+                7.2,
+                9.6,
+                19.4,
+                15.8,
+                8.2,
+                9.8,
+                8.7,
+                0.0,
+                13.4,
+                11.8,
+                4.4,
+                5.6
+              ]
+            },
+            "WAREHOUSE": {
+              "exceeds_menu": false,
+              "raw_kw": 15.928030303030303,
+              "required_kw": 15.928030303030303,
+              "rho": 1.0984848484848484,
+              "second_is_zero": false,
+              "weekly_max_kw": [
+                0.0,
+                0.0,
+                0.0,
+                13.2,
+                0.0,
+                0.0,
+                10.9,
+                14.5,
+                0.0,
+                0.0,
+                0.0,
+                11.6
+              ]
+            }
+          },
+          "sizing_bill": [
+            11859.57484023133,
+            11859.645423154292
+          ]
+        },
+        "E2": {
+          "design": "p1-50-w50",
+          "evaluation": {
+            "battery_kwh": [
+              0.0,
+              0.0
+            ],
+            "events": [
+              0.0,
+              0.0
+            ],
+            "outcome": "held",
+            "total_costs": [
+              [
+                18875.925457564023,
+                18876.023903655874
+              ],
+              [
+                18875.925457564023,
+                18876.023903655874
+              ],
+              [
+                18875.925457564023,
+                18876.023903655874
+              ]
+            ]
+          },
+          "no_solution": false,
+          "premium": [
+            7016.28003440973,
+            7016.449063424545
+          ],
+          "requirements": {
+            "PORT": {
+              "exceeds_menu": true,
+              "max_battery_kwh": 745.1970070000002,
+              "min_positive_hours": 9.454400555555555,
+              "raw_kw": 87.57791354184805,
+              "required_kw": 50.0
+            },
+            "WAREHOUSE": {
+              "exceeds_menu": true,
+              "max_battery_kwh": 78.67346600000002,
+              "min_positive_hours": 0.07637638888888887,
+              "raw_kw": 1144.5286101362046,
+              "required_kw": 50.0
+            }
+          },
+          "sizing_bill": [
+            18875.925457564023,
+            18876.023903655874
+          ]
+        },
+        "E3": {
+          "design": "p1-30-w50",
+          "evaluation": {
+            "battery_kwh": [
+              19.5402164999999,
+              19.5402164999999
+            ],
+            "events": [
+              1.0,
+              1.0
+            ],
+            "outcome": "failed",
+            "total_costs": [
+              [
+                16305.549221258676,
+                16305.63108604538
+              ],
+              [
+                17048.40636411582,
+                17048.488228902523
+              ],
+              [
+                18162.692078401535,
+                18162.773943188236
+              ]
+            ]
+          },
+          "no_solution": false,
+          "premium": [
+            4016.4128690758134,
+            4016.56531678548
+          ],
+          "requirements": {
+            "PORT": {
+              "exceeds_menu": false,
+              "raw_kw": 23.6,
+              "required_kw": 23.6
+            },
+            "WAREHOUSE": {
+              "exceeds_menu": false,
+              "raw_kw": 48.2,
+              "required_kw": 48.2
+            }
+          },
+          "sizing_bill": [
+            15876.058292230106,
+            15876.14015701681
+          ]
+        },
+        "cheapest": {
+          "design": "p1-30-w20",
+          "evaluation": {
+            "battery_kwh": [
+              24.378356499999853,
+              24.378356499999853
+            ],
+            "events": [
+              2.0,
+              2.0
+            ],
+            "outcome": "failed",
+            "total_costs": [
+              [
+                12674.870528117042,
+                12674.941111040005
+              ],
+              [
+                14160.584813831329,
+                14160.655396754291
+              ],
+              [
+                16389.156242402758,
+                16389.22682532572
+              ]
+            ]
+          },
+          "no_solution": false,
+          "premium": [
+            0.0,
+            0.0
+          ],
+          "requirements": {},
+          "sizing_bill": [
+            11859.57484023133,
+            11859.645423154292
+          ]
+        }
+      },
+      "evaluation": {
+        "2021-12-20": [
+          {
+            "dates": [
+              "2021-12-21"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 15.8,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-23"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 8.5,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-20",
+              "2021-12-21",
+              "2021-12-22"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          }
+        ],
+        "2021-12-27": [],
+        "2022-01-03": [
+          {
+            "dates": [
+              "2022-01-03",
+              "2022-01-04"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 41.5,
+                "priced_kw": 50
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-07"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 12.2,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          }
+        ],
+        "2022-01-10": [
+          {
+            "dates": [
+              "2022-01-13"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-10"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 10.4,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-14"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 11.9,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          }
+        ],
+        "2022-01-17": [
+          {
+            "dates": [
+              "2022-01-18",
+              "2022-01-19"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 0.4,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-17",
+              "2022-01-18"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 8.6,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-22"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 3.0,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 6.9,
+                "priced_kw": 20
+              }
+            }
+          }
+        ],
+        "2022-01-24": [
+          {
+            "dates": [
+              "2022-01-24",
+              "2022-01-25"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-27",
+              "2022-01-28"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 4.6,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-24"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-26",
+              "2022-01-27",
+              "2022-01-28"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 7.5,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-24",
+              "2022-01-25"
+            ],
+            "segment": 5,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 0.1,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-01-27"
+            ],
+            "segment": 6,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 5.6,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          }
+        ],
+        "2022-01-31": [
+          {
+            "dates": [
+              "2022-01-31"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 21.7,
+                "priced_kw": 30
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 21.0,
+                "priced_kw": 30
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-02-02",
+              "2022-02-03",
+              "2022-02-04"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 1.9,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-02-03"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 12.6,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          },
+          {
+            "dates": [
+              "2022-02-05"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "kw": 6.2,
+                "priced_kw": 20
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "kw": 0.0,
+                "priced_kw": 0
+              }
+            }
+          }
+        ]
+      },
+      "selection": {
+        "2021-09-27": [
+          {
+            "dates": [
+              "2021-09-27"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 19.63785388888889,
+                "kw": 7.2,
+                "minimum_battery_kwh": 126.62714349999999,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 8.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.07637638888888887,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-09-30",
+              "2021-10-01"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 38.031895555555565,
+                "kw": 4.8,
+                "minimum_battery_kwh": 160.96081250000043,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 5.4
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 1.6527452777777702,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-09-27",
+              "2021-09-28",
+              "2021-09-29",
+              "2021-09-30",
+              "2021-10-01"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 74.67760333333335,
+                "kw": 2.9,
+                "minimum_battery_kwh": 192.8279235,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 3.6
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 5.337787500000002,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-10-04": [
+          {
+            "dates": [
+              "2021-10-08"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 18.783482222222208,
+                "kw": 2.5,
+                "minimum_battery_kwh": 40.66716149999971,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 3.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 1.0733236111111182,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-08"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 11.383008055555562,
+                "kw": 8.7,
+                "minimum_battery_kwh": 88.59290050000047,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 10.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.9401741666666567,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-04",
+              "2021-10-05",
+              "2021-10-06",
+              "2021-10-07",
+              "2021-10-08"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 93.40262361111112,
+                "kw": 2.7,
+                "minimum_battery_kwh": 224.11114049999958,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 3.3
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 5.0291475000000085,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-04",
+              "2021-10-05"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 32.752203611111106,
+                "kw": 9.6,
+                "minimum_battery_kwh": 281.08562600000005,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 10.7
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.7491277777777773,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-07"
+            ],
+            "segment": 5,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 22.8711036111111,
+                "kw": 2.9,
+                "minimum_battery_kwh": 57.912227,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 3.1
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-10-11": [
+          {
+            "dates": [
+              "2021-10-15"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 21.344391111111115,
+                "kw": 2.2,
+                "minimum_battery_kwh": 40.47342600000039,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 2.5
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.4138749999999921,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-12",
+              "2021-10-13"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 14.967868888888889,
+                "kw": 0.9,
+                "minimum_battery_kwh": 6.198832500000037,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 2.8
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 24.87580611111111,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-13"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 14.880016944444446,
+                "kw": 19.4,
+                "minimum_battery_kwh": 238.55989399999964,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 23.6
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.4323811111111202,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 35.6
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-15"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 21.373428055555557,
+                "kw": 2.3,
+                "minimum_battery_kwh": 43.79299199999994,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 2.6
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.3190377777777788,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-10-18": [
+          {
+            "dates": [
+              "2021-10-18"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 16.96259583333333,
+                "kw": 15.8,
+                "minimum_battery_kwh": 240.43225799999988,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 18.7
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.8915605555555581,
+                "kw": 13.2,
+                "minimum_battery_kwh": 10.552482999999995,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 48.2
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-22"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 18.50924138888889,
+                "kw": 1.4,
+                "minimum_battery_kwh": 22.007370500000036,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 1.7
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.6897591666666661,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-18"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 15.821989444444444,
+                "kw": 0.8,
+                "minimum_battery_kwh": 10.577237999999994,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.9
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-18",
+              "2021-10-19",
+              "2021-10-20"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 51.028481666666664,
+                "kw": 6.0,
+                "minimum_battery_kwh": 274.64447750000033,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 7.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 2.031070277777771,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-22"
+            ],
+            "segment": 5,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 17.452876111111117,
+                "kw": 7.7,
+                "minimum_battery_kwh": 120.86451300000016,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 8.6
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.22646944444444064,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-10-25": [
+          {
+            "dates": [
+              "2021-10-25"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 11.550950833333333,
+                "kw": 7.5,
+                "minimum_battery_kwh": 77.3976695,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 8.6
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.7869213888888889,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-29"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 18.14523916666667,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 2.475014722222219,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-25"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 16.94822638888889,
+                "kw": 1.8,
+                "minimum_battery_kwh": 25.934201499999915,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 2.2
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.7887952777777788,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-27",
+              "2021-10-28",
+              "2021-10-29"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 51.17670722222219,
+                "kw": 2.0,
+                "minimum_battery_kwh": 89.94383649999952,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 2.4
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 2.489015833333345,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-10-25",
+              "2021-10-26",
+              "2021-10-27",
+              "2021-10-28",
+              "2021-10-29",
+              "2021-10-30"
+            ],
+            "segment": 5,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 101.05670944444441,
+                "kw": 8.2,
+                "minimum_battery_kwh": 745.1970070000002,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 9.1
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 1.676818888888882,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-11-01": [
+          {
+            "dates": [
+              "2021-11-02"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 17.137692777777776,
+                "kw": 7.2,
+                "minimum_battery_kwh": 110.55744699999991,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 8.3
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 1.1201588888888903,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-05"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 16.950159166666662,
+                "kw": 9.8,
+                "minimum_battery_kwh": 148.98744150000005,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 10.9
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.5265297222222216,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-11-08": [
+          {
+            "dates": [
+              "2021-11-11",
+              "2021-11-12"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 32.58412111111111,
+                "kw": 3.1,
+                "minimum_battery_kwh": 88.84921150000007,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 3.9
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 8.32253805555556,
+                "kw": 10.9,
+                "minimum_battery_kwh": 78.67346600000002,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 13.7
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-08",
+              "2021-11-09",
+              "2021-11-10",
+              "2021-11-11"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 77.56998444444443,
+                "kw": 0.7,
+                "minimum_battery_kwh": 42.59168399999939,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.9
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 2.7452911111111233,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-09"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 14.305206666666663,
+                "kw": 8.7,
+                "minimum_battery_kwh": 111.21420350000028,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 10.2
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 1.7456769444444376,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-11-15": [
+          {
+            "dates": [
+              "2021-11-16",
+              "2021-11-17"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 21.22865305555556,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 13.331245277777779,
+                "kw": 14.5,
+                "minimum_battery_kwh": 31.63539700000001,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 21.4
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-17"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 10.795279722222222,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 1.5322166666666666,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-11-22": [
+          {
+            "dates": [
+              "2021-11-24"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 18.523623888888892,
+                "kw": 4.4,
+                "minimum_battery_kwh": 73.04471350000017,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 5.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.3424863888888846,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-25"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 10.742896111111122,
+                "kw": 13.4,
+                "minimum_battery_kwh": 129.08495299999998,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 14.7
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-23",
+              "2021-11-24",
+              "2021-11-25"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 51.660591388888896,
+                "kw": 5.0,
+                "minimum_battery_kwh": 228.22302349999995,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 5.7
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 2.2387319444444453,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-25"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 21.507273888888875,
+                "kw": 3.4,
+                "minimum_battery_kwh": 64.67251700000003,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 3.7
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-11-29": [
+          {
+            "dates": [
+              "2021-12-01"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 9.454400555555555,
+                "kw": 1.1,
+                "minimum_battery_kwh": 9.297835499999735,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 2.4
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 2.1094102777777834,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-11-29",
+              "2021-11-30",
+              "2021-12-01",
+              "2021-12-02",
+              "2021-12-03"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 95.70835083333334,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 6.291627499999999,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-01"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 18.637552499999998,
+                "kw": 11.8,
+                "minimum_battery_kwh": 197.027967,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 13.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-12-06": [
+          {
+            "dates": [
+              "2021-12-06"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 20.757135555555557,
+                "kw": 1.6,
+                "minimum_battery_kwh": 28.718388999999945,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 1.9
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.7578788888888899,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-10"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 21.039638888888902,
+                "kw": 4.4,
+                "minimum_battery_kwh": 81.69895300000002,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 4.8
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-06",
+              "2021-12-07",
+              "2021-12-08",
+              "2021-12-09",
+              "2021-12-10"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 95.285845,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 6.757919722222235,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "2021-12-13": [
+          {
+            "dates": [
+              "2021-12-17"
+            ],
+            "segment": 1,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 10.01333805555555,
+                "kw": 5.6,
+                "minimum_battery_kwh": 49.88401850000068,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 7.2
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 2.0255386111110965,
+                "kw": 11.6,
+                "minimum_battery_kwh": 21.033256,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 19.3
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-13",
+              "2021-12-14",
+              "2021-12-15",
+              "2021-12-16",
+              "2021-12-17"
+            ],
+            "segment": 2,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 96.95829472222219,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 6.222968055555549,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-13"
+            ],
+            "segment": 3,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 21.70484638888889,
+                "kw": 3.4,
+                "minimum_battery_kwh": 65.76554899999996,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 3.8
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          },
+          {
+            "dates": [
+              "2021-12-15",
+              "2021-12-16"
+            ],
+            "segment": 4,
+            "sites": {
+              "PORT": {
+                "exceeds_50": false,
+                "hours": 46.293339444444435,
+                "kw": 1.0,
+                "minimum_battery_kwh": 38.747974,
+                "priced_kw": 20,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 1.1
+                }
+              },
+              "WAREHOUSE": {
+                "exceeds_50": false,
+                "hours": 0.0,
+                "kw": 0.0,
+                "minimum_battery_kwh": 0.0,
+                "priced_kw": 0,
+                "scaled": {
+                  "exceeds_50": false,
+                  "kw": 0.0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "test_max_kw": {
+        "PORT": 41.5,
+        "WAREHOUSE": 21.0
+      }
+    }
+  },
+  "energy_price": 0.4,
+  "event_costs": [
+    50,
+    150,
+    300
+  ],
+  "sites": [
+    "PORT",
+    "WAREHOUSE"
+  ]
+}

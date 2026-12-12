@@ -1,0 +1,4 @@
+cohort,n_menu,n_sizing_feasible,n_test_feasible,selected,cheapest_both,cheapest_both_rank,premium_percent_low,premium_percent_high
+1-5,35,24,8,p1-40-w20,p1-40-w40,7,6.841,6.844
+6-10,35,22,9,p1-30-w20,p1-50-w30,9,30.844,30.846
+11-15,35,20,7,p1-40-w20,p1-50-w40,9,12.592,12.593
