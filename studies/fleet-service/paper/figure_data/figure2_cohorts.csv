@@ -1,4 +1,4 @@
-cohort,n_menu,n_sizing_feasible,n_test_feasible,selected,cheapest_both,cheapest_both_rank,premium_percent_low,premium_percent_high
-1-5,35,24,8,p1-40-w20,p1-40-w40,7,6.841,6.844
-6-10,35,22,9,p1-30-w20,p1-50-w30,9,30.844,30.846
-11-15,35,20,7,p1-40-w20,p1-50-w40,9,12.592,12.593
+cohort,n_menu,n_sizing_feasible,n_held,n_failed,selected,cheapest_both,cheapest_both_rank,premium_percent,premium_percent_low,premium_percent_high,cheaper_failed,max_bill_above_selected_percent
+1-5,35,24,8,16,p1-40-w20,p1-40-w40,7,6.8427,6.8414,6.844,6,66.3139
+6-10,35,22,9,13,p1-30-w20,p1-50-w30,9,30.8453,30.8445,30.8461,8,105.1274
+11-15,35,20,7,13,p1-40-w20,p1-50-w40,9,12.5921,12.5916,12.5927,8,41.2538

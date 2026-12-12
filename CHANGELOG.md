@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+- Redrawn paper figures with their data and drawing modules in `studies/fleet-service/paper/figure_code/`;
+  the figure checks now also cover axis ranges, data-carrying marker sizes and the charging-window bands.
+- The figure style settings are written for this project; the third-party style notice is removed.
+
 ## 1.0.0
 
 First public release.

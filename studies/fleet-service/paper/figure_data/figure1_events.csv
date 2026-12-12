@@ -1,4 +1,4 @@
-event,utc
-Manifest created,2026-11-25 09:43:08
-Block confirmed,2026-11-25 09:54:39
-Opening authorised,2026-11-25 10:34:39
+event,utc,clock,minutes_after_axis_start
+Manifest created,2026-11-25T09:43:08.992675+00:00,09:43:08,3.149878
+Timestamped in Bitcoin block,2026-11-25T09:54:39+00:00,09:54:39,14.65
+Opening authorized,2026-11-25T10:34:39+00:00,10:34:39,54.65

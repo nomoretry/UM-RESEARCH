@@ -1,0 +1,4 @@
+cohort,selected,selected_kw,star,star_kw,seven_week_events,seven_week_kwh,f_star_low,f_star_high,f_star_mid,f_star_label,others
+1-5,p1-40-w20,40/20,p1-40-w40,40/40,1,46.237,134.732,134.792,134.762,135,5
+6-10,p1-30-w20,30/20,p1-50-w30,50/30,2,24.378,238.901,238.913,238.907,239,7
+11-15,p1-40-w20,40/20,p1-50-w40,50/40,1,25.952,421.585,421.621,421.603,422,7

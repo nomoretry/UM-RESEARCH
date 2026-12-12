@@ -19,11 +19,6 @@ The MIT licence in `LICENSE` covers the code and documentation written for this 
 
 - The reports quote individual prices from the published Netze BW medium-voltage price sheets for 2024 and 2026 and cite them. The price sheets themselves are not redistributed.
 
-## Figure style settings
-
-- Where: `studies/fleet-service/paper/figure_style.py`.
-- The rcParams block and the type-size check follow the `nature_style` module, Copyright (c) 2026 Churui Huang, MIT licence. The full licence text is in `studies/fleet-service/paper/LICENSE-nature_style.txt`.
-
 ## Replicated delivery case
 
 - `studies/fresia-2025/` holds a reduced replication of a published delivery case; its inputs and their source are described in `studies/fresia-2025/README.md`.

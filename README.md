@@ -28,7 +28,7 @@ UM-RESEARCH/
 │   ├── fleet-service/           the two-site sizing study
 │   │   ├── *.json, *.md         published results and bilingual reports
 │   │   ├── preregistration/     frozen preregistration files and timestamp proofs
-│   │   └── paper/               table and figure scripts, figure data, source register
+│   │   └── paper/               table and figure scripts (figure_code/), figure data, source register
 │   ├── day-ahead/               price and tariff inputs, second-connector study
 │   ├── fresia-2025/             reduced replication of a published delivery case
 │   └── truck-energy/            trip-energy transfer check
@@ -48,7 +48,7 @@ python -m venv .venv
 python -m pip install -r requirements-milp.txt
 ```
 
-Python 3.12 is required. The solver is HiGHS as shipped with SciPy; no commercial solver is needed. Plotting additionally needs `studies/fleet-service/paper/requirements.txt` (matplotlib).
+Python 3.12 is required. The solver is HiGHS as shipped with SciPy; no commercial solver is needed. Plotting additionally needs `studies/fleet-service/paper/requirements.txt` (matplotlib) and the Arial font or one with the same widths (Liberation Sans, Arimo or Helvetica).
 
 ## Reproduce the paper tables and figures
 
@@ -59,11 +59,11 @@ From the repository root, inside the virtual environment:
 sh run_paper.sh      (Linux, macOS)
 ```
 
-The script installs the pinned packages, rebuilds the six tables (CSV and TeX), the twelve figure data tables and the six figures in a new temporary directory, compares tables and figure data byte for byte with the committed files, checks every drawn series against the published JSON results, and verifies the source register. Expected lines:
+The script installs the pinned packages, rebuilds the six tables (CSV and TeX), the fourteen figure data tables and the six figures in a new temporary directory, compares tables and figure data byte for byte with the committed files, checks every drawn series against the published JSON results, and verifies the source register. Expected lines:
 
 ```
 Verified 12 table files and 6 figures.
-Verified 2075 source entries.
+Verified 2108 source entries.
 9 passed
 ```
 

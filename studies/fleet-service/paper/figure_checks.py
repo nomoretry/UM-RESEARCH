@@ -1,9 +1,12 @@
-"""Read the displayed series from each figure and compare them with the published results.
+"""Read what each figure shows and compare it with the published results.
 
-The expected values are computed here from the published JSON files, not taken from the figure code.
-Two kinds of expected value are derived rather than read: the corner points where a truck reaches full
-charge in Figure 3 follow from the published power rating and efficiency, and the axis ranges follow from
-the plotted data. The block height shown in Figure 1 is read from the published external-test report.
+The expected values are computed here from the published JSON files, independently of the data and drawing
+modules in figure_code/. Checked per figure: the plotted series and their positions, the axis ranges, marker
+sizes where a size carries data, the charging-window bands, and the numbers written as text.
+
+Derived rather than read: the corner points where a truck reaches full charge in Figure 3 follow from the
+published power rating and efficiency; axis ranges and the clock axis of Figure 1 follow from the plotted
+data; the block height in Figure 1 is read from the published external-test report.
 """
 from collections import Counter
 from datetime import date, datetime, timezone
@@ -14,8 +17,8 @@ from make_tables import CASE, load
 
 
 COHORTS = ("1-5", "6-10", "11-15")
-LEVELS = [0, 20, 30, 40, 50]
-FMAX = 600.0
+LEVELS = (0, 20, 30, 40, 50)
+PT_PER_MM = 72 / 25.4
 
 
 def trucks(label):
@@ -27,17 +30,12 @@ def kw(build):
     return int(port), int(warehouse)
 
 
-def ratings(build):
-    return "{}/{} kW".format(*kw(build))
-
-
-def day(text):
-    d = date.fromisoformat(text)
-    return f"{d.day} {d.strftime('%b')} {d.year}"
-
-
 def all_feasible(states):
     return set(states.values()) == {"feasible"}
+
+
+def ordinal(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
 
 def same(a, b):
@@ -54,20 +52,14 @@ def same(a, b):
 
 
 def texts(fig):
-    shown = [*fig.texts, *(t for ax in fig.axes for t in ax.texts),
-             *(t for legend in fig.legends for t in legend.get_texts())]
+    shown = [*fig.texts, *(t for legend in fig.legends for t in legend.get_texts())]
+    for ax in fig.axes:
+        shown += [*ax.texts, ax.xaxis.label, ax.yaxis.label, *ax.get_xticklabels(), *ax.get_yticklabels()]
     return {t.get_text() for t in shown if t.get_text()}
 
 
 def limits(ax):
     return [list(map(float, ax.get_xlim())), list(map(float, ax.get_ylim()))]
-
-
-def block_height():
-    """Block height as printed in the published external-test report."""
-    line, = [row for row in (CASE / "external_test.md").read_text(encoding="utf-8").splitlines()
-             if row.startswith("| Block height |")]
-    return line.split("|")[2].strip()
 
 
 def points(line):
@@ -78,47 +70,121 @@ def by_gid(ax):
     return {line.get_gid(): line for line in ax.lines if line.get_gid()}
 
 
+def block_height():
+    """Block height as printed in the published external-test report."""
+    line, = [row for row in (CASE / "external_test.md").read_text(encoding="utf-8").splitlines()
+             if row.startswith("| Block height |")]
+    return line.split("|")[2].strip()
+
+
+def day(d, year=True):
+    return f"{d.day} {d.strftime('%b')}" + (f" {d.year}" if year else "")
+
+
 # Figure 1 --------------------------------------------------------------------------------------------
 
 def timeline_plotted(fig):
-    calendar, events = fig.axes
-    return dict(weeks=[p.get_width() for p in calendar.patches],
-                dates=[t.get_text() for t in calendar.get_xticklabels()],
-                minutes=sorted(float(line.get_xdata()[0]) for line in events.lines if line.get_marker() == "o"),
-                limits=limits(calendar)[0], text=texts(fig))
+    calendar, clock = fig.axes
+    events = by_gid(clock)
+    return dict(
+        bars=[(p.get_x(), p.get_width(), bool(p.get_hatch())) for p in calendar.patches],
+        weeks=limits(calendar)[0], week_ticks=[float(t) for t in calendar.get_xticks()],
+        minutes=[float(events[f"event_point_{k}"].get_xdata()[0]) for k in (1, 2, 3)],
+        bracket=sorted({float(x) for x in events["bracket_40_min"].get_xdata()}),
+        clock=limits(clock)[0], clock_labels=[t.get_text() for t in clock.get_xticklabels()], text=texts(fig))
 
 
 def timeline_expected():
     report = load("external_test.json")
     model = report["model"]
+    sizing, test = model["calendar_weeks"]
     labels = [report["original_posthoc_reference"]["cohort"], *report["cohorts"]]
-    # The figure shows whole seconds.
-    moments = [datetime.fromisoformat(report["report_details"]["timeline"][key]).astimezone(timezone.utc)
-               .replace(microsecond=0) for key in ("manifest_created_utc", "block_utc", "authorization")]
-    base = moments[0].replace(minute=30, second=0)
+    evaluable = [True] + [c["complete_days"][1] >= model["complete_day_thresholds"][1]
+                          for c in report["cohorts"].values()]
+    bars = [bar for ok in evaluable for bar in ((0, sizing, False), (sizing, test, ok))]
+    timeline = report["report_details"]["timeline"]
+    moments = [datetime.fromisoformat(timeline[key]).astimezone(timezone.utc)
+               for key in ("manifest_created_utc", "block_utc", "authorization")]
+    # the clock axis runs over the ten-minute marks around the three events
+    start = moments[0].replace(minute=moments[0].minute // 10 * 10, second=0, microsecond=0)
+    minutes = [(m - start).total_seconds() / 60 for m in moments]
+    span = math.ceil(minutes[-1] / 10) * 10
+    s0, s1 = (date.fromisoformat(d) for d in model["selection_dates"])
+    t0, t1 = (date.fromisoformat(d) for d in model["evaluation_dates"])
+    opened = moments[0].date()
     required = {trucks(label) for label in labels} | {m.strftime("%H:%M:%S") for m in moments}
-    required |= {f"Sizing weeks ({model['calendar_weeks'][0]})", f"Test weeks ({model['calendar_weeks'][1]})"}
-    opened = moments[0].date().isoformat()
-    required |= {f"External test (trucks 6–18) · {day(opened)}, UTC", f"Bitcoin block {block_height()} confirmed"}
+    required |= {f"Sizing weeks ({sizing})", f"Test weeks ({test})", f"{day(s0, False)}–{day(s1)}",
+                 f"{day(t0)}–{day(t1)}", f"Weeks from Monday {s0.day} {s0.strftime('%B')} {s0.year}",
+                 f"Time on {opened.day} {opened.strftime('%B')} {opened.year} (UTC)",
+                 f"Timestamped in\nBitcoin block {block_height()}",
+                 f"{round((moments[2] - moments[1]).total_seconds() / 60)} min"}
+    assert s0.weekday() == 0
     for cohort in report["cohorts"].values():
         if cohort["complete_days"][1] < model["complete_day_thresholds"][1]:
             required.add(f"{cohort['complete_days'][1]} of {model['complete_day_thresholds'][1]} complete days")
-    return dict(weeks=model["calendar_weeks"] * len(labels),
-                dates=[day(model["selection_dates"][0]), day(model["evaluation_dates"][0]),
-                       day(model["evaluation_dates"][1])],
-                minutes=[(m - base).total_seconds() / 60 for m in moments],
-                limits=[0, sum(model["calendar_weeks"])], text=required)
+    return dict(
+        bars=bars, weeks=[0, sizing + test], week_ticks=[0, 4, 8, sizing, 16, sizing + test],
+        minutes=[round(m, 6) for m in minutes], bracket=[round(minutes[1], 6), round(minutes[2], 6)],
+        clock=[0, span],
+        clock_labels=[f"{(start.hour * 60 + start.minute + t) // 60:02d}:{(start.minute + t) % 60:02d}"
+                      for t in range(0, span + 1, 10)], text=required)
 
 
-# Figure 2 and its two summary variants ---------------------------------------------------------------
+# Figure 2 --------------------------------------------------------------------------------------------
+
+MARKERS = {"selected": ("s", 5.2), "cheapest_both": ("*", 8.5), "other": ("o", 3.6)}
+ROW_SPLIT = -(4.2 + 6.0)          # mm below the top of a block: Held row above, Failed row below
+
 
 def cost_plotted(fig):
+    panels, stars = [], []
+    for ax in fig.axes:
+        lines = by_gid(ax)
+        panels.append({gid[3:]: (float(line.get_xdata()[0]), bool(line.get_ydata()[0] > ROW_SPLIT),
+                                 line.get_marker(), float(line.get_markersize()))
+                       for gid, line in lines.items() if gid.startswith("pt_")})
+        stars.append(float(next(line for gid, line in lines.items() if gid.startswith("star_line_")).get_xdata()[0]))
+    return dict(panels=panels, star_lines=stars, limits=[limits(ax)[0] for ax in fig.axes], text=texts(fig))
+
+
+def cost_expected():
+    designs = load("external_designs.json")["cohorts"]
+    posthoc = load("external_test.json")["report_details"]["posthoc"]
+    panels, stars, required = [], [], set()
+    for label in COHORTS:
+        cohort = designs[label]
+        best, selected = posthoc[label]["design"], cohort["selected"]
+        mid = {name: sum(d["selection_bill"]["new"]) / 2 for name, d in cohort["designs"].items()
+               if d["selection_bill"]}
+        above = {name: round((bill / mid[selected] - 1) * 100, 4) for name, bill in mid.items()}
+        panel = {}
+        for name in mid:
+            held = all_feasible(cohort["designs"][name]["evaluation"])
+            role = "selected" if name == selected else "cheapest_both" if name == best else "other"
+            panel[f"{label}_{name}_{'held' if held else 'failed'}"] = (above[name], held, *MARKERS[role])
+        panels.append(panel)
+        stars.append(above[best])
+        n_held = sum(all_feasible(cohort["designs"][name]["evaluation"]) for name in mid)
+        cheaper = [name for name in mid if mid[name] < mid[best]]
+        rank = sorted(mid.values()).index(mid[best]) + 1
+        required |= {f"Held ({n_held})", f"Failed ({len(mid) - n_held})", f"+{above[best]:.1f}%",
+                     f"·  {ordinal(rank)} cheapest  ·  all {len(cheaper)} cheaper builds failed",
+                     "{}/{}".format(*kw(selected)), "{}/{}".format(*kw(best)), trucks(label)}
+        assert not any(all_feasible(cohort["designs"][name]["evaluation"]) for name in cheaper)
+    # one shared axis for the three sub-fleets; every build lies inside it
+    assert max(max(x for x, *_ in panel.values()) for panel in panels) < 110
+    return dict(panels=panels, star_lines=stars, limits=[[-8, 110]] * len(COHORTS), text=required)
+
+
+# Summary variants of Figure 2 ------------------------------------------------------------------------
+
+def summary_plotted(fig):
     return dict(panels=[{gid: (float(line.get_xdata()[0]), bool(line.get_ydata()[0] > .5), line.get_marker())
                          for gid, line in by_gid(ax).items()} for ax in fig.axes],
                 limits=[limits(ax) for ax in fig.axes], text=texts(fig))
 
 
-def cost_expected(wording):
+def summary_expected(wording):
     designs = load("external_designs.json")["cohorts"]
     posthoc = load("external_test.json")["report_details"]["posthoc"]
     panels, ranges, required = [], [], set()
@@ -139,6 +205,11 @@ def cost_expected(wording):
 
 
 # Figure 3 --------------------------------------------------------------------------------------------
+
+BAND_ROW = {"port": 1.55, "warehouse": 0.55}      # row centres of the window band
+NARROW_MM = 1.5                                   # narrower windows carry a triangle
+TRACE_WIDTH_MM = (190.0 - 21.0 - 18.0 - 2.0) / 2  # width of one panel on the page
+
 
 def trace(segment, family, payload):
     """Translate published event endpoints into the figure's piecewise path."""
@@ -163,72 +234,117 @@ def trace(segment, family, payload):
 
 def energy_plotted(fig):
     panels = []
-    for ax in fig.axes:
+    for ax, band in zip(fig.axes[0::2], fig.axes[1::2]):
         lines = by_gid(ax)
-        panels.append(dict(windows=sorted((p.get_x(), p.get_x() + p.get_width()) for p in ax.patches),
-                           baseline=points(lines["baseline"]), selected=points(lines["selected"]),
-                           shortfall=points(lines["shortfall"])[0],
-                           levels=sorted(float(line.get_ydata()[0]) for line in ax.lines
-                                         if not line.get_gid() and len(set(line.get_ydata())) == 1),
-                           limits=limits(ax)))
+        find = lambda prefix: next(line for gid, line in lines.items() if gid.startswith(prefix))  # noqa: E731
+        gap = points(find("gap_"))
+        windows = sorted((round(p.get_x(), 5), round(p.get_x() + p.get_width(), 5),
+                          round(p.get_y() + p.get_height() / 2, 6)) for p in band.patches)
+        panels.append(dict(
+            selected=points(next(line for gid, line in lines.items() if gid.endswith("_selected"))),
+            baseline=points(next(line for gid, line in lines.items() if gid.endswith("_baseline"))),
+            cross=points(find("cross_"))[0], gap=(min(y for _, y in gap), max(y for _, y in gap)),
+            levels=sorted(float(find(name).get_ydata()[0]) for name in ("ref30_", "ref150_")),
+            windows=windows,
+            marked=sorted(round(float(line.get_xdata()[0]), 5) for gid, line in by_gid(band).items()
+                          if gid.startswith("mark_")),
+            limits=limits(ax), band=limits(band)[0]))
     return dict(panels=panels, text=texts(fig))
 
 
 def energy_expected():
     payload = load("external_segments.json")
+    reserve, initial = payload["reserve_kwh"], payload["initial_kwh"]
     panels, required = [], set()
     for s in payload["segments"]:
         selected = trace(s, "selected", payload)
+        end = round(max(e["end_h"] for e in s["events"]), 5)
+        xmax = 1.04 * end
+        missed_reserve = min(e["selected_upper_kwh"] for e in s["events"]
+                             if e["selected_upper_kwh"] is not None) < reserve
+        target = reserve if missed_reserve else initial
+        upper = round(s["upper_kwh"], 2)
+        windows = [(round(e["start_h"], 5), round(e["end_h"], 5), BAND_ROW[e["site"].lower()])
+                   for e in s["events"] if e["kind"] == "window"]
         panels.append(dict(
-            windows=sorted((round(e["start_h"], 5), round(e["end_h"], 5)) for e in s["events"] if e["kind"] == "window"),
-            baseline=trace(s, "baseline", payload), selected=selected, shortfall=selected[-1],
-            levels=[payload["reserve_kwh"], payload["initial_kwh"]]))
-        baseline = panels[-1]["baseline"]
-        end = max(round(max(e["end_h"] for e in s["events"]), 3), *(x for x, _ in selected + baseline))
-        panels[-1]["limits"] = [[0, end * 1.04], [-50, 320]]
+            selected=selected, baseline=trace(s, "baseline", payload), cross=(selected[-1][0], upper),
+            gap=(upper, target), levels=[reserve, initial], windows=sorted(windows),
+            marked=sorted(round((a + b) / 2, 5) for a, b, _ in windows
+                          if (b - a) / xmax * TRACE_WIDTH_MM < NARROW_MM),
+            limits=[[0, xmax], [0, 320]], band=[0, xmax]))
         first, *rest = s["dates"]
         dates = f"{first} to {rest[-1][5:]}" if rest else first
-        required |= {f"{trucks(s['cohort'])} · {dates} · selected {ratings(s['selected'])}",
+        required |= {f"{trucks(s['cohort'])} · {dates} · selected {'/'.join(map(str, kw(s['selected'])))} kW",
                      f"−{s['deficit_kwh']:.2f} kWh"}
+        if missed_reserve:
+            required.add(f"at the {reserve:.0f} kWh reserve")
+        assert abs(target - s["upper_kwh"] - s["deficit_kwh"]) < 1e-6
+    required |= {f"{initial:.0f} kWh end target", f"{reserve:.0f} kWh reserve"}
     return dict(panels=panels, text=required)
 
 
 # Figure 4 --------------------------------------------------------------------------------------------
 
+CELL_MM = 6.6
+
+
 def ratings_plotted(fig):
-    panels = []
-    for ax in fig.axes:
-        cells = {(LEVELS[round(t.get_position()[0])], LEVELS[round(t.get_position()[1])]): int(t.get_text())
-                 for t in ax.texts}
-        hatched = sorted((LEVELS[round(p.get_x() + .45)], LEVELS[round(p.get_y() + .45)])
-                         for p in ax.patches if p.get_hatch())
-        outline = [(LEVELS[round(p.get_width() - 1)], LEVELS[round(p.get_height() - 1)])
-                   for p in ax.patches if not p.get_fill()]
-        panels.append(dict(cells=cells, above=hatched, outline=outline, limits=limits(ax)))
-    return dict(panels=panels, text=texts(fig))
+    ax, = fig.axes
+    cells, outlines = {}, {}
+    for patch in ax.patches:
+        gid = patch.get_gid() or ""
+        if gid.startswith("cell_"):
+            _, cohort, period, port, warehouse, state = gid.split("_")
+            cells[(cohort, period, int(port), int(warehouse))] = (state, bool(patch.get_hatch()))
+        elif gid.startswith("outline_"):
+            _, cohort, period = gid.split("_")
+            outlines[(cohort, period)] = (patch.get_width(), patch.get_height())
+    counts = {tuple(t.get_gid().split("_")[1:]): int(t.get_text()) for t in ax.texts
+              if (t.get_gid() or "").startswith("count_")}
+    return dict(cells=cells, outlines=outlines, text=texts(fig),
+                counts={(c, p, int(port), int(wh)): n for (c, p, port, wh), n in counts.items()})
 
 
 def ratings_expected():
     designs = load("external_designs.json")["cohorts"]
-    panels, required = [], set()
-    for phase, period in (("selection", "Sizing weeks"), ("evaluation", "Test weeks")):
-        for label in COHORTS:
-            cohort = designs[label]
-            port, warehouse = kw(cohort["selected"])
+    cells, outlines, counts, required = {}, {}, {}, set()
+    for label in COHORTS:
+        cohort = designs[label]
+        port, warehouse = kw(cohort["selected"])
+        required |= {trucks(label), f"{port}/{warehouse} kW"}
+        for phase, period in (("selection", "sizing"), ("evaluation", "test")):
             rows = cohort["required_ratings_kw"][phase]
-            cells = dict(Counter((r["PORT"], r["WAREHOUSE"]) for r in rows))
-            panels.append(dict(cells=cells, above=sorted(k for k in cells if k[0] > port or k[1] > warehouse),
-                               outline=[(port, warehouse)],
-                               limits=[[-0.5, len(LEVELS) - 0.5], [-0.5, len(LEVELS) - 0.5]]))
-            required |= {f"{period}, {len(rows)} segments", trucks(label)}
-    return dict(panels=panels, text=required)
+            found = Counter((r["PORT"], r["WAREHOUSE"]) for r in rows)
+            for p in LEVELS:
+                for w in LEVELS:
+                    state = "empty" if (p, w) not in found else "above" if p > port or w > warehouse else "within"
+                    cells[(label, period, p, w)] = (state, state == "above")
+                    if (p, w) in found:
+                        counts[(label, period, p, w)] = found[(p, w)]
+            outlines[(label, period)] = ((LEVELS.index(port) + 1) * CELL_MM, (LEVELS.index(warehouse) + 1) * CELL_MM)
+            required.add(f"{len(rows)} segments")
+    return dict(cells=cells, outlines=outlines, counts=counts, text=required)
 
 
 # Figure 5 --------------------------------------------------------------------------------------------
 
+def dot_points(build_weeks):
+    """Dot diameter in points: 1.0 mm at 21 build-weeks, area proportional to the build-weeks."""
+    return 1.0 * math.sqrt(build_weeks / 21) * PT_PER_MM
+
+
 def reliability_plotted(fig):
-    return dict(panels=[{gid: points(line) for gid, line in by_gid(ax).items()} for ax in fig.axes],
-                limits=[limits(ax) for ax in fig.axes], text=texts(fig))
+    panels = []
+    for ax in fig.axes:
+        lines = by_gid(ax)
+        panels.append(dict(
+            series={gid.split("_")[0]: points(line) for gid, line in lines.items()
+                    if gid.split("_")[0] in ("menu", "fixed", "obs")},
+            dots={int(gid.split("_")[2]): (float(line.get_ydata()[0]), float(line.get_markersize()))
+                  for gid, line in lines.items() if gid.startswith("dot_")},
+            rings=sorted(int(gid.split("_")[2]) for gid in lines if gid.startswith("ring_")),
+            limits=limits(ax)))
+    return dict(panels=panels, text=texts(fig))
 
 
 def reliability_expected():
@@ -236,30 +352,39 @@ def reliability_expected():
     panels, required = [], set()
     for label in COHORTS:
         rows = sorted((r for r in report["rows"] if r["cohort"] == label), key=lambda r: r["k"])
-        panels.append({gid: [(r["k"], 100 * round(r[key], 10)) for r in rows]
-                       for gid, key in (("menu", "menu_bound"), ("fixed", "fixed_bound"), ("observed", "frequency"))})
+        panels.append(dict(
+            series={name: [(r["k"], 100 * round(r[key], 10)) for r in rows]
+                    for name, key in (("menu", "menu_bound"), ("fixed", "fixed_bound"), ("obs", "frequency"))},
+            dots={r["k"]: (100 * round(r["frequency"], 10), dot_points(r["build_weeks"])) for r in rows},
+            rings=sorted(r["k"] for r in rows if r["frequency"] > r["fixed_bound"]),
+            limits=[[3, 17], [-4, 85]]))
         required.add(trucks(label))
         for r in rows:
             if r["frequency"] > r["fixed_bound"]:
                 required.add(f"{r['failed_build_weeks']}/{r['build_weeks']} = {100 * r['frequency']:.2f}%\n"
                              f"fixed-build bound {100 * r['fixed_bound']:.2f}%")
-    required |= {f"Fixed-build {report['confidence']:.0%} bound",
-                 f"{report['menu_size']}-build {report['confidence']:.0%} bound"}
-    # The windows run from 4 to 16 weeks and every bound lies below 85%.
+    # the windows run from 4 to 16 weeks and every bound lies below 85%
     weeks = [r["k"] for r in report["rows"]]
     assert (min(weeks), max(weeks)) == (4, 16) and max(r["menu_bound"] for r in report["rows"]) < 0.85
-    return dict(panels=panels, limits=[[[3, 17], [-2, 85]]] * len(COHORTS), text=required)
+    required |= {f"{report['menu_size']}-build bound", "Fixed-build bound"}
+    return dict(panels=panels, text=required)
 
 
 # Figure 6 --------------------------------------------------------------------------------------------
+
+F_MAX = 600.0
+
 
 def recourse_plotted(fig):
     panels = []
     for ax in fig.axes:
         lines = by_gid(ax)
-        marker = points(lines.pop("breakeven"))[0]
-        panels.append(dict(lines={gid: points(line) for gid, line in lines.items()}, breakeven=marker,
-                           limits=limits(ax)))
+        find = lambda prefix: next(line for gid, line in lines.items() if gid.startswith(prefix))  # noqa: E731
+        panels.append(dict(
+            lines={gid.split("_", 2)[2]: points(line) for gid, line in lines.items() if gid.startswith("line_")},
+            zero=points(find("zero_")),
+            breakeven=next(points(line)[0] for gid, line in lines.items() if re.fullmatch(r"fstar_[\d-]+", gid)),
+            drop=sorted({float(x) for x in find("fstar_drop_").get_xdata()}), limits=limits(ax)))
     return dict(panels=panels, text=texts(fig))
 
 
@@ -272,28 +397,32 @@ def recourse_expected():
         designs = cohort["test_designs"]
         bill = {k: sum(v["new_sizing_eur_year"]) / 2 for k, v in designs.items()}
         both, selected = cohort["cheapest_serving_both"], cohort["selected"]
-        lines, intercept, slope = {}, {}, {}
+        lines, at_zero, slope = {}, {}, {}
         for k, v in designs.items():
-            if k == both or bill[k] < bill[both]:
-                intercept[k] = round(bill[k] + price * sum(v["annual_battery_kwh"]) / 2, 2)
-                slope[k] = round(sum(v["annual_events"]) / 2, 6)
-                lines[k] = [(0, intercept[k] / 1000), (FMAX, intercept[k] / 1000 + slope[k] / 1000 * FMAX)]
-        low = next(t for t in cohort["threshold"] if t["p"] == price)["eur_per_event"][0]
-        ends = [y for line in lines.values() for _, y in line]
-        bottom, span = min(ends), max(ends) - min(ends)
-        panels.append(dict(lines=lines, breakeven=(
-            round((intercept[both] - intercept[selected]) / slope[selected], 2), round(intercept[both] / 1000, 4)),
-            limits=[[0, FMAX], [bottom - span * 0.22, max(ends) + span * 0.06]]))
-        required |= {f"f* ≈ €{round(round(low, 2))} per event",
-                     f"{trucks(label)} · {ratings(selected)} vs {ratings(both)}"}
+            if k != both and bill[k] < bill[both]:
+                events = sum(v["annual_events"]) / 2
+                difference = bill[k] + price * sum(v["annual_battery_kwh"]) / 2 - bill[both]
+                at_zero[k], slope[k] = round(difference / 1000, 6), round(events / 1000, 9)
+                lines[k] = [(0, at_zero[k]), (F_MAX, round((difference + F_MAX * events) / 1000, 6))]
+        f_star = round(-at_zero[selected] / slope[selected], 3)
+        low, high = next(t for t in cohort["threshold"] if t["p"] == price)["eur_per_event"]
+        assert low - 0.05 <= f_star <= high + 0.05
+        top_ups = round(sum(designs[selected]["seven_week_events"]) / 2)
+        panels.append(dict(lines=lines, zero=[(0, 0), (F_MAX, 0)], breakeven=(f_star, 0), drop=[f_star],
+                           limits=[[0, F_MAX], [-4, 9.5]]))
+        required |= {f"f* ≈ €{round(f_star)}",
+                     f"{trucks(label)} · {'/'.join(map(str, kw(selected)))} vs {'/'.join(map(str, kw(both)))} kW",
+                     f"{top_ups} top-up event{'s' if top_ups > 1 else ''} in 7 weeks"}
+        # every line stays inside the shared vertical axis
+        assert all(-4 < y < 9.5 for line in lines.values() for _, y in line)
     return dict(panels=panels, text=required)
 
 
 CHECKS = {
     "figure1_design_timeline": (timeline_plotted, timeline_expected),
-    "figure2_cost_service": (cost_plotted, lambda: cost_expected("Held {h} of {n}")),
-    "summary_figure2_en": (cost_plotted, lambda: cost_expected("Completed: {h} of {n}")),
-    "summary_figure2_zh": (cost_plotted, lambda: cost_expected("全部完成 {h} / {n} 套")),
+    "figure2_cost_service": (cost_plotted, cost_expected),
+    "summary_figure2_en": (summary_plotted, lambda: summary_expected("Completed: {h} of {n}")),
+    "summary_figure2_zh": (summary_plotted, lambda: summary_expected("全部完成 {h} / {n} 套")),
     "figure3_reachable_energy": (energy_plotted, energy_expected),
     "figure4_segment_ratings": (ratings_plotted, ratings_expected),
     "figure5_reliability_audit": (reliability_plotted, reliability_expected),
@@ -308,4 +437,4 @@ def verify_figure(name, fig):
         raise ValueError(f"{name}: text missing from the figure: {sorted(missing)}")
     if not same(plotted, expected):
         differing = [key for key in expected if not same(plotted.get(key), expected[key])]
-        raise ValueError(f"{name}: plotted series differ from the published JSON in {differing}")
+        raise ValueError(f"{name}: plotted series differ from the published results in {differing}")

@@ -71,8 +71,8 @@ def format_value(value, pointer, rule):
         if isinstance(value, (list, dict)) or value is None:
             raise ValueError("Expected a scalar")
         return str(value)
-    if rule in {"fixed 2", "fixed 3", "grouped 2"}:
-        return format(value, {"fixed 2": ".2f", "fixed 3": ".3f", "grouped 2": ",.2f"}[rule])
+    if rule in {"fixed 1", "fixed 2", "fixed 3", "grouped 2"}:
+        return format(value, {"fixed 1": ".1f", "fixed 2": ".2f", "fixed 3": ".3f", "grouped 2": ",.2f"}[rule])
     if rule == "fixed 5":
         return format(value, ".5f")
     if rule == "yes/no" and isinstance(value, bool):
@@ -105,11 +105,12 @@ def format_value(value, pointer, rule):
         return datetime.fromisoformat(value).astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
     if rule == "UTC time":
         return datetime.fromisoformat(value).astimezone(timezone.utc).strftime("%H:%M:%S")
-    if rule in {"day month year", "UTC day month year"}:
+    if rule in {"day month", "day month year", "UTC day month year", "UTC day long month year"}:
         day = datetime.fromisoformat(value)
         if rule.startswith("UTC"):
             day = day.astimezone(timezone.utc)
-        return f"{day.day} {day.strftime('%b')} {day.year}"
+        month = day.strftime("%B" if "long" in rule else "%b")
+        return f"{day.day} {month}" + (f" {day.year}" if "year" in rule else "")
     if rule in {"percent 0", "percent 2"}:
         return format(100 * value, {"percent 0": ".0f", "percent 2": ".2f"}[rule])
     if rule == "fixed 0":

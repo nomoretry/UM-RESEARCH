@@ -16,9 +16,9 @@ TABLES = ("table1_cohorts", "table2_failures", "table3_rules", "table4_specifica
 FIGURES = ("figure1_design_timeline", "figure2_cost_service", "figure3_reachable_energy",
            "figure4_segment_ratings", "figure5_reliability_audit", "figure6_recourse_cost")
 SUMMARY_FIGURES = ("summary_figure2_en", "summary_figure2_zh")
-FIGURE_DATA = ("figure1_calendar", "figure1_cohorts", "figure1_events", "figure2_builds", "figure2_cohorts",
-               "figure3_envelopes", "figure3_windows", "figure3_segments", "figure4_cells", "figure5_rows",
-               "figure6_lines", "figure6_breakeven")
+FIGURE_DATA = ("figure1_calendar", "figure1_cohorts", "figure1_events", "figure1_facts", "figure2_builds",
+               "figure2_cohorts", "figure3_envelopes", "figure3_windows", "figure3_segments", "figure4_cells",
+               "figure4_panels", "figure5_rows", "figure6_lines", "figure6_cohorts")
 
 
 def committed(filename):
