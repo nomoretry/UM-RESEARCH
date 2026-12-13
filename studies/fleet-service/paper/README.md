@@ -55,9 +55,9 @@ All files below are in `studies/fleet-service/`. Each row lists the data used fo
 
 ## 数字出处 · Source register
 
-图 1 的角色和完整车日另取自已入库的表 1。`sources.csv` 的 `use` 标明图、表或报告。`value` 与 `unit` 合读为带单位的数值。每个区间端点分别入列。表的文字与空格也列入，以便将各部分按 `join` 拼回 CSV 的每个正文单元格。`source` 从仓库根目录起算。JSON 使用精确键路径，`rule` 标明原值、显示精度、计数或单位换算。Markdown 定位由唯一行内短语、数值前文和数值后文组成，`as printed` 保留报告的写法。核对脚本会指出出错的记录行。
+图 1 的角色和完整车日另取自已入库的表 1。图 6 的数据表 `figure6_lines.csv` 里，`cheapest_both` 一行是零线的参照（两期都能完成的最便宜设施，差值为 0），图上不为它另画一条线。`sources.csv` 的 `use` 标明图、表或报告。`value` 与 `unit` 合读为带单位的数值。每个区间端点分别入列。表的文字与空格也列入，以便将各部分按 `join` 拼回 CSV 的每个正文单元格。`source` 从仓库根目录起算。JSON 使用精确键路径，`rule` 标明原值、显示精度、计数或单位换算。Markdown 定位由唯一行内短语、数值前文和数值后文组成，`as printed` 保留报告的写法。核对脚本会指出出错的记录行。
 
-Figure 1 also takes the roles and complete-day counts from the committed Table 1. In `sources.csv`, `use` identifies the figure, table or report. Read `value` and `unit` together. Interval endpoints have separate entries. Table text and empty cells are included so that `join` can reconstruct every body cell of the CSV tables. Paths in `source` are relative to the repository root. JSON entries use exact key paths and a `rule` for direct use, displayed precision, counting or conversion. A Markdown locator gives a unique line anchor and the text immediately before and after the quantity. The `as printed` rule retains the report's wording. A failed check identifies the register row.
+Figure 1 also takes the roles and complete-day counts from the committed Table 1. In the Figure 6 data table `figure6_lines.csv`, the `cheapest_both` row is the reference of the zero line (the cheapest build serving both periods, difference 0); the figure draws no separate line for it. In `sources.csv`, `use` identifies the figure, table or report. Read `value` and `unit` together. Interval endpoints have separate entries. Table text and empty cells are included so that `join` can reconstruct every body cell of the CSV tables. Paths in `source` are relative to the repository root. JSON entries use exact key paths and a `rule` for direct use, displayed precision, counting or conversion. A Markdown locator gives a unique line anchor and the text immediately before and after the quantity. The `as printed` rule retains the report's wording. A failed check identifies the register row.
 
 ## 复核范围 · Verification scope
 

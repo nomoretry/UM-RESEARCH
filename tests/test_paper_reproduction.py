@@ -64,27 +64,32 @@ def test_figures_follow_the_published_results(tmp_path, monkeypatch):
 
     data = tmp_path / "figure_data"
     figure_data.write(data)
-    changes = {"figure1_design_timeline": ("figure1_events", "minutes_after_axis_start", "3.5"),
-               "figure2_cost_service": ("figure2_builds", "bill_above_selected_percent", "1.0"),
-               "figure3_reachable_energy": ("figure3_envelopes", "upper_kwh", "1.0"),
-               "figure4_segment_ratings": ("figure4_cells", "segments", "99"),
-               "figure5_reliability_audit": ("figure5_rows", "build_weeks", "100"),
-               "figure6_recourse_cost": ("figure6_lines", "diff_at_600_keur", "1.0")}
-    assert set(changes) == set(make_figures.FIGURES)
-    for name, (table, column, value) in changes.items():
+    # figure, table, row, column, wrong value; the last four change a label that also appears in another panel
+    changes = [("figure1_design_timeline", "figure1_events", 0, "minutes_after_axis_start", "3.5"),
+               ("figure2_cost_service", "figure2_builds", 0, "bill_above_selected_percent", "1.0"),
+               ("figure3_reachable_energy", "figure3_envelopes", 0, "upper_kwh", "1.0"),
+               ("figure4_segment_ratings", "figure4_cells", 0, "segments", "99"),
+               ("figure5_reliability_audit", "figure5_rows", 0, "build_weeks", "100"),
+               ("figure6_recourse_cost", "figure6_lines", 0, "diff_at_600_keur", "1.0"),
+               ("figure2_cost_service", "figure2_builds", 0, "port_kw", "43"),
+               ("figure2_cost_service", "figure2_builds", 0, "warehouse_kw", "23"),
+               ("figure6_recourse_cost", "figure6_cohorts", 0, "seven_week_events", "4"),
+               ("figure6_recourse_cost", "figure6_cohorts", 2, "seven_week_events", "4")]
+    assert {name for name, *_ in changes} == set(make_figures.FIGURES)
+    for name in make_figures.FIGURES:
         with plt.rc_context():
             plt.rcdefaults()
             verify_figure(name, make_figures.draw(name, data))
             plt.close("all")
-        altered = tmp_path / name
+    for case, (name, table, row, column, value) in enumerate(changes):
+        altered = tmp_path / f"case{case}"
         altered.mkdir()
         for path in data.iterdir():
             (altered / path.name).write_bytes(path.read_bytes())
         with (altered / (table + ".csv")).open(encoding="utf-8", newline="") as stream:
             rows = list(csv.DictReader(stream))
-        first = rows[0]                       # the first row of every table is drawn
-        assert first[column] != value
-        first[column] = value
+        assert rows[row][column] != value
+        rows[row][column] = value
         with (altered / (table + ".csv")).open("w", encoding="utf-8", newline="") as stream:
             writer = csv.DictWriter(stream, list(rows[0]), lineterminator="\n")
             writer.writeheader()
