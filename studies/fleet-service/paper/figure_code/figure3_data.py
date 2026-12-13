@@ -94,7 +94,7 @@ def main(study):
                         binding=binding, target_kwh=target, stop_h=round(xs_s[-1], 5),
                         upper_kwh=round(s["upper_kwh"], 2), deficit_kwh=round(s["deficit_kwh"], 2),
                         end_h=round(max(e["end_h"] for e in s["events"]), 5)))
-    # numbers as published (abstract, Table 7 and the Figure 3 caption)
+    # numbers as published (abstract, Table 8 and the Figure 3 caption)
     assert [(r["cohort"], r["dates"]) for r in seg] == [("1-5", "2022-01-19"), ("6-10", "2022-01-03 to 2022-01-04"),
                                                         ("6-10", "2022-01-31"), ("11-15", "2022-01-14")], seg
     assert [r["deficit_kwh"] for r in seg] == [46.24, 23.68, 0.70, 25.95], seg

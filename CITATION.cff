@@ -4,7 +4,7 @@ type: software
 title: "Do least-cost charging plans for electric trucks hold up in later operations? Code, preregistration files and reproducible results"
 authors:
   - name: nomoretry
-version: 1.0.1
+version: 1.0.2
 date-released: "2026-12-13"
 license: MIT
 repository-code: "https://github.com/nomoretry/UM-RESEARCH"

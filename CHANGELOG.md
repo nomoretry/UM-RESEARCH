@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.2
+
+- The figure tests gain four cases that alter a label on a figure and must be caught by the checks.
+- `studies/fleet-service/paper/README.md` explains the zero-line reference row (`cheapest_both`) in the
+  Figure 6 data table.
+- The same file now names the six reproduction tables by their repository files (`table1_cohorts` to
+  `table6_connector_relaxation`) and states where their values appear in the paper: Table 5, Tables 5
+  and 8, Table 10, Table 11, Table 12 and Table C.2. The "six tables" in the entry for 1.0.0 are these
+  repository files; their numbers are not the paper's table numbers.
+
 ## 1.0.1
 
 - Redrawn paper figures with their data and drawing modules in `studies/fleet-service/paper/figure_code/`;
