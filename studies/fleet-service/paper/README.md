@@ -38,20 +38,20 @@ python studies/fleet-service/paper/reproduce.py --summary
 
 All files below are in `studies/fleet-service/`. Each row lists the data used for that output.
 
-| 图表 / Output | 内容 / Content | 公开 JSON / Public JSON |
-|---|---|---|
-| 表 1 / Table 1 | 队列、登记车日与可行设施数 / Cohorts, registered duty-days and feasible builds | `external_designs.json`, `external_test.json` |
-| 表 2 / Table 2 | 入选设施的账单与失败段 / Selected bills and failed segments | `external_designs.json`, `external_test.json`, `external_segments.json` |
-| 表 3 / Table 3 | 各规则的设施、溢价与结果 / Rule choices, premiums and outcomes | `external_designs.json` |
-| 表 4 / Table 4 | 规格检验 / Specification checks | `spec_check.json` |
-| 表 5 / Table 5 | 运行策略、限峰与年费 / Operating policies, caps and annual bills | `second_holdout.json` |
-| 表 6 / Table 6 | 接口占用放松对照（事后分析） / Post hoc connector relaxation comparison | `connector_relaxation.json` |
-| 图 1 / Figure 1 | 共用日历、各子车队的角色和外部检验的冻结与开封时间 / Shared calendar, sub-fleet roles and the freeze-and-open sequence of the external test | `external_test.json` |
-| 图 2 / Figure 2 | 相对所选设施的选型年费与后续服务 / Sizing bill relative to the selected build and subsequent service | `external_designs.json`, `external_test.json` |
-| 图 3 / Figure 3 | 四个失败段的可达电量上界 / Reachable energy bounds for the four failed segments | `external_segments.json` |
-| 图 4 / Figure 4 | 按两站所需功率分组的服务段数 / Segment counts by required ratings at both sites | `external_designs.json` |
-| 图 5 / Figure 5 | 后续设施周失败频率与两条零失败上界（事后分析） / Subsequent build-week failure frequency against two zero-failure bounds (post hoc) | `reliability_check.json` |
-| 图 6 / Figure 6 | 所选设施加途中补电的年费用随单次费用的变化（事后分析） / Annual cost of the selected build plus en-route top-ups against the per-event charge (post hoc) | `recourse_requirement.json` |
+| 文件或图 / Output | 稿中 / In the paper | 内容 / Content | 公开 JSON / Public JSON |
+|---|---|---|---|
+| `table1_cohorts` | 表 5 / Table 5 | 队列、登记车日与可行设施数 / Cohorts, registered duty-days and feasible builds | `external_designs.json`, `external_test.json` |
+| `table2_failures` | 表 5、表 8 / Tables 5 and 8 | 入选设施的账单与失败段 / Selected bills and failed segments | `external_designs.json`, `external_test.json`, `external_segments.json` |
+| `table3_rules` | 表 10 / Table 10 | 各规则的设施、溢价与结果 / Rule choices, premiums and outcomes | `external_designs.json` |
+| `table4_specifications` | 表 11 / Table 11 | 规格检验 / Specification checks | `spec_check.json` |
+| `table5_operations` | 表 12 / Table 12 | 运行策略、限峰与年费 / Operating policies, caps and annual bills | `second_holdout.json` |
+| `table6_connector_relaxation` | 表 C.2 / Table C.2 | 接口占用放松对照（事后分析） / Post hoc connector relaxation comparison | `connector_relaxation.json` |
+| 图 1 / Figure 1 | 同号 / Same number | 共用日历、各子车队的角色和外部检验的冻结与开封时间 / Shared calendar, sub-fleet roles and the freeze-and-open sequence of the external test | `external_test.json` |
+| 图 2 / Figure 2 | 同号 / Same number | 相对所选设施的选型年费与后续服务 / Sizing bill relative to the selected build and subsequent service | `external_designs.json`, `external_test.json` |
+| 图 3 / Figure 3 | 同号 / Same number | 四个失败段的可达电量上界 / Reachable energy bounds for the four failed segments | `external_segments.json` |
+| 图 4 / Figure 4 | 同号 / Same number | 按两站所需功率分组的服务段数 / Segment counts by required ratings at both sites | `external_designs.json` |
+| 图 5 / Figure 5 | 同号 / Same number | 后续设施周失败频率与两条零失败上界（事后分析） / Subsequent build-week failure frequency against two zero-failure bounds (post hoc) | `reliability_check.json` |
+| 图 6 / Figure 6 | 同号 / Same number | 所选设施加途中补电的年费用随单次费用的变化（事后分析） / Annual cost of the selected build plus en-route top-ups against the per-event charge (post hoc) | `recourse_requirement.json` |
 
 ## 数字出处 · Source register
 
